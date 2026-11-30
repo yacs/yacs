@@ -1091,6 +1091,10 @@ Class Js_Css {
         // load minifier common files
         include_once $context['path_to_root'].'included/minifier/src/ConverterInterface.php';
         include_once $context['path_to_root'].'included/minifier/src/Converter.php';
+        include_once $context['path_to_root'].'included/minifier/src/Exception.php';
+        include_once $context['path_to_root'].'included/minifier/src/Exceptions/BasicException.php';
+        include_once $context['path_to_root'].'included/minifier/src/Exceptions/FileImportException.php';
+        include_once $context['path_to_root'].'included/minifier/src/Exceptions/IOException.php';
         include_once $context['path_to_root'].'included/minifier/src/Minify.php';
         
         Switch($sort) {
