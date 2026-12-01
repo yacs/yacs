@@ -1069,8 +1069,13 @@ Class Surfer {
 			'blo\.gs',
 			'blog', 				// generic ping
 			'boitho.com-dc',		// norwegian search engine
-			'bot',					// generic bot
+			'bot',					// generic bot, including GPTBot, ClaudeBot, AhrefsBot...
+			'chatgpt-user',			// pages fetched by ChatGPT on behalf of a user
+			'claude-user',			// pages fetched by Claude on behalf of a user
+			'claude-web',
+			'crawl',				// generic crawl
 			'crawler',				// generic crawler, including gsa-crawler
+			'facebookexternalhit',	// facebook link previews
 			'fast-webcrawler',		// all the web
 			'frontier',
 			'gigabot',				// gigabot
@@ -1083,6 +1088,7 @@ Class Surfer {
 			'objectssearch',		// open source search engine
 			'openbot',				// openbot, from taiwan
 			'scooter',				// altavista
+			'perplexity-user',		// pages fetched by Perplexity on behalf of a user
 			'psbot',				// psbot image crawler
 			'slurp',				// inktomi bot
 			'sohu-search',			// chinese media company, search component
