@@ -82,8 +82,8 @@ class Question extends Overlay {
 		// ask the surfer
 		if($ask) {
 			$text = '<p style="line-height: 2.5em;">'.i18n::s('Has this page been useful to you?')
-				.' '.Skin::build_link(Articles::get_url($host['id'], 'like'), i18n::s('Yes'), 'button')
-				.' '.Skin::build_link(Articles::get_url($host['id'], 'dislike'), i18n::s('No'), 'button')
+				.' '.Skin::build_link(Articles::get_url($host['id'], 'like'), i18n::s('Yes'), 'button nofollow')
+				.' '.Skin::build_link(Articles::get_url($host['id'], 'dislike'), i18n::s('No'), 'button nofollow')
 				.'</p>';
 
 		// or report on results

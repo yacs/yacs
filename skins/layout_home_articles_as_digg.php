@@ -120,7 +120,7 @@ Class Layout_home_articles_as_digg extends Layout_interface {
 			if(is_object($anchor) && !$anchor->has_option('without_rating')) {
 				if(!$item['rating_count'])
 					$rating_label .= i18n::s('Rate this page');
-				$rating_label = Skin::build_link(Articles::get_url($item['id'], 'like'), $rating_label, 'basic', i18n::s('Rate this page'));
+				$rating_label = Skin::build_link(Articles::get_url($item['id'], 'like'), $rating_label, 'basic nofollow', i18n::s('Rate this page'));
 			}
 
 			// display current rating, and allow for rating
