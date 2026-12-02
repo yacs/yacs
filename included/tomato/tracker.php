@@ -35,6 +35,7 @@ Class tracker {
     private $url = '';
     private $token = '';
     private $trackAll = 'N';
+    private $dimension = 0;
     
     /**
      * load parameters for tracking
@@ -59,6 +60,7 @@ Class tracker {
         $this->idsite           = (int) $context['matomo_idsite'];
         $this->token            = $context['matomo_token'];
         $this->trackAll         = $context['matomo_trackAll'];
+        $this->dimension        = isset($context['matomo_dimension_status']) ? (int) $context['matomo_dimension_status'] : 0;
         
         
         return true;
@@ -90,12 +92,32 @@ Class tracker {
             $matomoTracker->setRequestConnectTimeout(self::CONNECT_TIMEOUT);
         $matomoTracker->setRequestTimeout(self::REQUEST_TIMEOUT);
 
+        // status of the surfer, in a custom dimension declared in Matomo, if any -- never the identity,
+        // so that statistics stay anonymous
+        if($this->dimension > 0)
+            $matomoTracker->setCustomDimension($this->dimension, self::_status());
+
         // TODO
         // set latitude and longitude if well known (hmtl5)
         
         $this->tracker = $matomoTracker;
     }
     
+    /**
+     * status of the surfer, as sent to Matomo
+     *
+     * @return string 'associate', 'member', 'subscriber' or 'anonymous'
+     */
+    private static function _status() {
+        if(Surfer::is_associate())
+            return 'associate';
+        if(Surfer::is_member())
+            return 'member';
+        if(Surfer::is_logged())
+            return 'subscriber';
+        return 'anonymous';
+    }
+
     /**
      * send one request to Matomo, without breaking the page if it fails
      *

@@ -35,6 +35,10 @@ CONST MATO_LOCAL = array(
     'matomo_trackAll_en'       => 'Scope',
     'matomo_trackAll_hint_fr'  => 'Enregistrer aussi les visites des pages non indexées',
     'matomo_trackAll_hint_en'  => 'Record also visits on non-indexed pages',
+    'matomo_dimension_status_fr'      => 'Dimension « statut du visiteur »',
+    'matomo_dimension_status_en'      => 'Dimension "surfer status"',
+    'matomo_dimension_status_hint_fr' => 'Numéro d\'une dimension personnalisée de portée « visite », créée dans Matomo. Elle reçoit anonymous, subscriber, member ou associate, jamais l\'identité du visiteur. Laisser vide pour ne rien envoyer.',
+    'matomo_dimension_status_hint_en' => 'ID of a custom dimension of scope "visit", created in Matomo. It receives anonymous, subscriber, member or associate, never the identity of the surfer. Leave empty to send nothing.',
 );
 
 // load localized strings
@@ -102,6 +106,12 @@ if(!Surfer::is_associate()) {
     $input = '<input type="checkbox" name="matomo_trackAll" value="Y" '.$checked.'/> '.$hint   = i18n::l(MATO_LOCAL,'matomo_trackAll_hint');;
     $fields[] = array($label, $input);
     
+    $label  = '<label for="matomo_dimension_status">'.i18n::l(MATO_LOCAL, 'matomo_dimension_status').'</label>';
+    $context->sif('matomo_dimension_status', '');
+    $input  = '<input type="text" name="matomo_dimension_status" id="matomo_dimension_status" size="5" inputmode="numeric" pattern="[0-9]*" value="'.encode_field($context['matomo_dimension_status']).'" />';
+    $hint   = i18n::l(MATO_LOCAL,'matomo_dimension_status_hint');
+    $fields[] = array($label, $input, $hint);
+
     $context['text'] .= Skin::build_form($fields);
     
     //
@@ -154,6 +164,10 @@ if(!Surfer::is_associate()) {
     if(isset($_REQUEST['matomo_trackAll']))
 		$content .= '$context[\'matomo_trackAll\']=\''.addcslashes($_REQUEST['matomo_trackAll'], "\\'")."';\n";
     
+    // a number, or nothing
+    if(isset($_REQUEST['matomo_dimension_status']) && ((int) $_REQUEST['matomo_dimension_status'] > 0))
+		$content .= '$context[\'matomo_dimension_status\']='.(int) $_REQUEST['matomo_dimension_status'].";\n";
+
     $content .= '?>'."\n";
     
     if(!Safe::file_put_contents('parameters/matomo.include.php', $content)) {
@@ -190,7 +204,7 @@ if(!Surfer::is_associate()) {
     $follow_up = i18n::s('Where do you want to go now?');
     $menu = array();
     $menu = array_merge($menu, array( 'control/' => i18n::s('Control Panel') ));
-    $menu = array_merge($menu, array( 'included/matomo/configure.php' => i18n::s('Configure again') ));
+    $menu = array_merge($menu, array( 'included/tomato/configure.php' => i18n::s('Configure again') ));
     $follow_up .= Skin::build_list($menu, 'menu_bar');
     $context['text'] .= Skin::build_block($follow_up, 'bottom');
     

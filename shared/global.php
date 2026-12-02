@@ -1902,6 +1902,15 @@ function render_skin($with_last_modified=TRUE) {
 	// don't stop even if the browser connection dies
 	Safe::ignore_user_abort(TRUE);
 
+	// send the page now, so that the surfer does not wait for statistics, nor for the tick below
+	// -- close our buffer, as finalize_page() does, then end the request if the server allows it
+	if(ob_get_level())
+		ob_end_flush();
+	if(is_callable('fastcgi_finish_request'))
+		fastcgi_finish_request();
+	elseif(is_callable('litespeed_finish_request'))
+		litespeed_finish_request();
+
 	// statistics, etc...
 	Hooks::include_scripts('finalize');
 
