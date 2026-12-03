@@ -232,7 +232,7 @@ Class Layout_as_jive extends Layout_interface {
 
                     // rating
                     if ($item['rating_count'] && !(is_object($anchor) && $anchor->has_option('without_rating')))
-                        $content .= Skin::build_link(Articles::get_url($item['id'], 'like'), Skin::build_rating_img((int) round($item['rating_sum'] / $item['rating_count'])), 'basic');
+                        $content .= Skin::build_link(Articles::get_url($item['id'], 'like'), Skin::build_rating_img((int) round($item['rating_sum'] / $item['rating_count'])), 'basic nofollow');
 
 
                     $content .= Codes::beautify_introduction($entity->get_introduction());

@@ -137,7 +137,7 @@ Class Layout_as_yabb extends Layout_interface {
                         
                         // rating
 			if(isset($item['rating_count']) && $item['rating_count'] && !$entity->has_option('without_rating'))
-				$suffix .= ' '.Skin::build_link(Articles::get_url($item['id'], 'like'), Skin::build_rating_img((int)round($item['rating_sum'] / $item['rating_count'])), 'basic');
+				$suffix .= ' '.Skin::build_link(Articles::get_url($item['id'], 'like'), Skin::build_rating_img((int)round($item['rating_sum'] / $item['rating_count'])), 'basic nofollow');
 
 			// board introduction
                         $suffix .= BR.Codes::beautify_introduction($entity->get_introduction());

@@ -1910,24 +1910,25 @@ Class Articles {
 				return 'articles/invite.php?id='.urlencode($id);
 		}
 
-		// i like this page
+		// i like this page -- the link only displays the rating form, see articles/rate.php
+		// no referer in the link, else each page of the site would make a new URL for robots
 		if($action == 'like') {
 			if($context['with_friendly_urls'] == 'Y')
-				return 'articles/rate.php/'.rawurlencode($id).'?rating=5&amp;referer='.urlencode($context['self_url']);
+				return 'articles/rate.php/'.rawurlencode($id).'?rating=5';
 			elseif($context['with_friendly_urls'] == 'R')
-				return 'article-rate/'.rawurlencode($id).'?rating=5&amp;referer='.urlencode($context['self_url']);
+				return 'article-rate/'.rawurlencode($id).'?rating=5';
 			else
-				return 'articles/rate.php?id='.urlencode($id).'&amp;rating=5&amp;referer='.urlencode($context['self_url']);
+				return 'articles/rate.php?id='.urlencode($id).'&amp;rating=5';
 		}
 
 		// i dislike this page
 		if($action == 'dislike') {
 			if($context['with_friendly_urls'] == 'Y')
-				return 'articles/rate.php/'.rawurlencode($id).'?rating=1&amp;referer='.urlencode($context['self_url']);
+				return 'articles/rate.php/'.rawurlencode($id).'?rating=1';
 			elseif($context['with_friendly_urls'] == 'R')
-				return 'article-rate/'.rawurlencode($id).'?rating=1&amp;referer='.urlencode($context['self_url']);
+				return 'article-rate/'.rawurlencode($id).'?rating=1';
 			else
-				return 'articles/rate.php?id='.urlencode($id).'&amp;rating=1&amp;referer='.urlencode($context['self_url']);
+				return 'articles/rate.php?id='.urlencode($id).'&amp;rating=1';
 		}
 
 		// check the target action

@@ -5,6 +5,9 @@
  * If the additional parameter 'next' is provided, this script will silently redirect to it, except on error.
  * Else links are provided either to go to the permalink page, or to the front page.
  *
+ * A rating is recorded only on a POST request. A link -- GET request -- displays the form, with the
+ * given rating selected, so that robots following links do not rate pages.
+ *
  * Multiple tentatives to rate a page are prevented though cookies.
  * On first rating a cookie is sent to the browser with following parameters:
  * - name: 'rating_&lt;id&gt;', where '&lt;id&gt;' designates the target article
@@ -115,43 +118,34 @@ if(Surfer::is_crawler()) {
 	Safe::header('Status: 401 Unauthorized', TRUE, 401);
 	Logger::error(i18n::s('You have already rated this page.'));
 
-// not a valid rating
-} elseif(($rating < 1 ) || ($rating > 5)) {
+// a link has been followed, or not a valid rating -- ask for confirmation
+} elseif(!isset($_SERVER['REQUEST_METHOD']) || ($_SERVER['REQUEST_METHOD'] != 'POST') || ($rating < 1 ) || ($rating > 5)) {
 
 	// reference the anchor page
 	if(is_object($anchor) && $anchor->is_viewable())
 		$context['text'] .= '<p>'.sprintf(i18n::s('You are rating: %s'), Skin::build_link(Articles::get_permalink($item), $item['title']))."</p>\n";
 
-	// splash
-	$context['text'] .= '<p>'.i18n::s('What do you think of this page?')."</p>\n";
-
-	// a form to capture user rating
-	$context['text'] .= '<form method="post" action="'.$context['script_url'].'" id="main_form"><div>'
-		.'<input type="hidden" name="id" value="'.$item['id'].'" />';
+	// a form to capture user rating -- the token against CSRF is added on rendering
+	$context['text'] .= '<form method="post" action="'.$context['script_url'].'" id="main_form">'
+		.'<input type="hidden" name="id" value="'.encode_field($item['id']).'" />';
 
 	// the page that will be updated
-	if(isset($_SERVER['HTTP_REFERER']))
+	if(isset($_REQUEST['referer']) && Safe::is_local_url($_REQUEST['referer']))
+		$context['text'] .= '<input type="hidden" name="referer" value="'.encode_field($_REQUEST['referer']).'" />';
+	elseif(isset($_SERVER['HTTP_REFERER']) && Safe::is_local_url($_SERVER['HTTP_REFERER']))
 		$context['text'] .= '<input type="hidden" name="referer" value="'.encode_field($_SERVER['HTTP_REFERER']).'" />';
 
-	// give a five
-	$context['text'] .= '<div style="float: left;"><input name="rating" type="radio" value="5" onclick="$(\'#main_form\').submit()" /> '.i18n::s('Excellent').' </div> ';
-
-	// give a four
-	$context['text'] .= '<div style="float: left;"><input name="rating" type="radio" value="4" onclick="$(\'#main_form\').submit()" /> '.i18n::s('Good').' </div> ';
-
-	// give a three
-	$context['text'] .= '<div style="float: left;"><input name="rating" type="radio" value="3" onclick="$(\'#main_form\').submit()" /> '.i18n::s('Average').' </div> ';
-
-	// give a two
-	$context['text'] .= '<div style="float: left;"><input name="rating" type="radio" value="2" onclick="$(\'#main_form\').submit()" /> '.i18n::s('Poor').' </div> ';
-
-	// give a one
-	$context['text'] .= '<div style="float: left;"><input name="rating" type="radio" value="1" onclick="$(\'#main_form\').submit()" /> '.i18n::s('Forget it').' </div> ';
-
-	$context['text'] .= '<br style="clear: left;" />';
+	// one radio button per rating, the one of the link being selected
+	$context['text'] .= '<fieldset><legend>'.i18n::s('What do you think of this page?').'</legend>'."\n";
+	$labels = array(5 => i18n::s('Excellent'), 4 => i18n::s('Good'), 3 => i18n::s('Average'), 2 => i18n::s('Poor'), 1 => i18n::s('Forget it'));
+	foreach($labels as $value => $label)
+		$context['text'] .= '<p><input type="radio" name="rating" id="rating_'.$value.'" value="'.$value.'"'.(($rating == $value) ? ' checked="checked"' : '').' /> '
+			.'<label for="rating_'.$value.'">'.$label.'</label></p>'."\n";
+	$context['text'] .= '</fieldset>'."\n";
 
 	// end of the form
-	$context['text'] .= '</div></form>';
+	$context['text'] .= '<p>'.Skin::build_submit_button(i18n::s('Submit')).'</p>'."\n"
+		.'</form>'."\n";
 
 // record the rating
 } else {
