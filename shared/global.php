@@ -1115,7 +1115,9 @@ if(file_exists($context['path_to_root'].'parameters/switch.off') && !Surfer::is_
 //
 
 // start with a default skin
-if(!isset($context['skin']) && is_dir($context['path_to_root'].'skins/starterfive'))
+if(!isset($context['skin']) && is_dir($context['path_to_root'].'skins/base'))
+	$context['skin'] = 'skins/base';
+elseif(!isset($context['skin']) && is_dir($context['path_to_root'].'skins/starterfive'))
 	$context['skin'] = 'skins/starterfive';
 
 // load the layout interface, if we have access to some data
