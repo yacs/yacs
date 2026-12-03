@@ -115,17 +115,40 @@ if($id) {
 	// explode a .zip file
 	elseif(isset($external_id) && preg_match('/\.zip$/i', $external_id)) {
 		$zipfile = new ZipArchive();
-                
-                $zipfile->open($id);
 
-		// extract archive components and save them in mentioned directory --strip yacs from path, if any
-		if($zipfile->extractTo(Safe::realpath('scripts/staging'))) {
-			$context['text'] .= '<p>'.sprintf(i18n::s('%d files have been extracted.'), $zipfile->numFiles)."</p>\n";
+		// extract archive components in the staging store --strip yacs from path, if any
+		// files are written one by one, since ZipArchive::extractTo() cannot change paths
+		$count = 0;
+		if($zipfile->open($id) === TRUE) {
+			for($index = 0; $index < $zipfile->numFiles; $index++) {
+
+				// path inside the archive, without the leading yacs directory
+				$path = $zipfile->getNameIndex($index);
+				if(!strncmp($path, 'yacs/', 5))
+					$path = substr($path, 5);
+
+				// skip directories, and paths that would land out of the staging store
+				if(($path === '') || (substr($path, -1) == '/') || ($path[0] == '/') || (strpos($path, '\\') !== FALSE)
+					|| preg_match('#(^|/)\.\.(/|$)#', $path))
+					continue;
+
+				// write the file
+				if(!Safe::make_path(dirname('scripts/staging/'.$path))
+					|| (($content = $zipfile->getFromIndex($index)) === FALSE)
+					|| (file_put_contents($context['path_to_root'].'scripts/staging/'.$path, $content) === FALSE)) {
+					$count = 0;
+					break;
+				}
+				$count++;
+			}
+			$zipfile->close();
+		}
+
+		if($count) {
+			$context['text'] .= '<p>'.sprintf(i18n::s('%d files have been extracted.'), $count)."</p>\n";
 			$success = TRUE;
 		} else
 			Logger::error(sprintf(i18n::s('Nothing has been extracted from %s.'), $external_id));
-                
-                $zipfile->close();
 
 	// ensure we have the external library to explode other kinds of archives
 	} elseif(!is_readable('../included/tar.php'))
