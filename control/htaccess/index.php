@@ -2,6 +2,14 @@
 /**
  * build .htaccess
  *
+ * The file is made of the chunks found in control/htaccess/basic, options and indexes.
+ * Rules that are specific to this site, e.g., to block some robots, are placed in
+ * [code]parameters/htaccess.custom[/code], by FTP. This file is put at the top of the
+ * built .htaccess, so that its rules apply before the rewriting rules of YACS, and
+ * it is kept on each build and on each update. It cannot be changed from the web,
+ * since any Apache directive can be written there. The parameters directory is
+ * protected from web access, see scripts/run_once/261116_protect_parameters.php.
+ *
  * If the file [code]parameters/demo.flag[/code] exists, the script assumes that this instance
  * of YACS runs in demonstration mode.
  * In this mode the edit form is displayed, but parameters are not saved in the configuration file.
@@ -62,6 +70,13 @@ if(!Surfer::is_associate()) {
 		else
 			$content .= $chunk;
 	}
+
+	// rules of this site, if any, come first
+	if($content && ($custom = Safe::file_get_contents('parameters/htaccess.custom')))
+		$content = "# rules of this site -- from parameters/htaccess.custom\n"
+			.rtrim($custom)."\n"
+			."# end of parameters/htaccess.custom\n\n"
+			.$content;
 
 	// ensure smooth operations
 	if($content && !count($context['error'])) {
@@ -131,6 +146,13 @@ if(!Surfer::is_associate()) {
 	$links[] = Skin::build_link('control/htaccess/indexes', i18n::s('Indexes (expiration cache)'), 'basic').$tested;
 
 	$context['text'] .= Skin::finalize_list($links, 'compact');
+
+	// rules of this site, if any
+	if($custom = Safe::file_get_contents('parameters/htaccess.custom')) {
+		$context['text'] .= '<p>'.sprintf(i18n::s('The rules of this site, read from %s, will be placed at the top of the .htaccess file.'), '<code>parameters/htaccess.custom</code>').'</p>';
+		$context['text'] .= Skin::build_box('parameters/htaccess.custom', str_replace("\n", BR, htmlspecialchars($custom)), 'folded');
+	} else
+		$context['text'] .= '<p>'.sprintf(i18n::s('To add rules of this site, put them by FTP in %s: they will be placed at the top of the .htaccess file, and kept on each build.'), '<code>parameters/htaccess.custom</code>').'</p>';
 
 	// splash
 	$context['text'] .= '<p>'.i18n::s('Once all links have been tested, click on the build button to actually update the .htaccess file.').'</p>';
