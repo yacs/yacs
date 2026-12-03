@@ -932,7 +932,7 @@ Class Surfer {
                 $honeypot       =  isset($context['use_honeypot_forbot']) && ($context['use_honeypot_forbot'] == 'Y');
                 
 		// we have been asked to not challenge anonymous surfers
-		if(!$antibot && !$alt_antibot)
+		if(!$antibot && !$alt_antibot && !$honeypot)
 			return NULL;
 
 		// this only applies to anonymous surfers
@@ -940,7 +940,10 @@ Class Surfer {
 			return NULL;
 
 
-                $label = i18n::s('Robot stopper').' *';
+                // a honeypot alone is invisible to humans, and needs no label
+                $label = '';
+                if($antibot || $alt_antibot)
+                    $label = i18n::s('Robot stopper').' *';
                 $input = '';
                 
                 // standard captcha
@@ -1375,7 +1378,7 @@ Class Surfer {
                 $honeypot       =  isset($context['use_honeypot_forbot']) && ($context['use_honeypot_forbot'] == 'Y');
 
 		// we have been asked to not challenge anonymous surfers
-		if(!$antibot && !$alt_antibot)
+		if(!$antibot && !$alt_antibot && !$honeypot)
 			return FALSE;
 
 		// surfer has been authenticated
@@ -1402,14 +1405,19 @@ Class Surfer {
                     $good = isset($context['alt_antibot_answer'])?$context['alt_antibot_answer']:'';
                     
                     
-                    if(isset($_REQUEST['specific']) && $good ) {
-                        
+                    if(isset($_REQUEST['specific']) && is_string($_REQUEST['specific']) && $good ) {
+
+                        // compare plain strings -- the answer is typed by the surfer, and must never
+                        // be used as a regular expression, else '.*' would match any good answer
+                        $answer = mb_strtolower(trim($_REQUEST['specific']), 'UTF-8');
+
                         // may have multiple good answers
-                        $good   = explode('|', $good);
-                        
-                        $result = preg_grep('/^'.$_REQUEST['specific'].'$/', $good); 
-                        
-                        $alt_pass = (count($result) > 0);
+                        foreach(explode('|', $good) as $one) {
+                            if(($answer !== '') && ($answer === mb_strtolower(trim($one), 'UTF-8'))) {
+                                $alt_pass = TRUE;
+                                break;
+                            }
+                        }
                     }
                     
                 }
