@@ -40,9 +40,6 @@ include_once '../shared/global.php';
 include_once '../images/images.php';
 include_once 'categories.php';
 
-// load jscolor library
-$context['javascript']['jscolor'] = TRUE;
-
 // look for the id
 $id = NULL;
 if(isset($_REQUEST['id']))
@@ -124,6 +121,11 @@ elseif(!is_object($overlay) || (!$context['page_title'] = $overlay->get_label('p
 // adjust dates from surfer time zone to UTC time zone
 if(isset($_REQUEST['expiry_date']))
 	$_REQUEST['expiry_date'] = Surfer::to_GMT($_REQUEST['expiry_date']);
+
+// background color: none unless the box is ticked, and only #rrggbb values
+if(isset($_REQUEST['background_color'])
+	&& (empty($_REQUEST['with_background_color']) || !preg_match('/^#[0-9a-f]{6}$/i', $_REQUEST['background_color'])))
+	$_REQUEST['background_color'] = '';
 
 // stop crawlers
 if(Surfer::is_crawler()) {
@@ -647,8 +649,14 @@ if($with_form) {
 	}
 
 	// the background color
+	// a native color picker cannot be empty: a box tells if the color is used
 	$label = i18n::s('Background color');
-	$input = '<input class="jscolor {hash:true,required:false}" name="background_color" size="10" value="'.encode_field(isset($item['background_color'])?$item['background_color']:'').'" maxlength="8" />';
+	$color = isset($item['background_color']) ? $item['background_color'] : '';
+	$input = '<input type="checkbox" name="with_background_color" id="with_background_color" value="Y"'.($color ? ' checked="checked"' : '').' /> '
+		.'<label for="with_background_color">'.i18n::s('Highlight with this color').'</label> '
+		.'<input type="color" name="background_color" id="background_color" aria-label="'.encode_field($label).'"'
+		.' value="'.encode_field(preg_match('/^#[0-9a-f]{6}$/i', $color) ? $color : '#ffffff').'"'
+		.' oninput="this.form.with_background_color.checked=true" />';
 	$hint = i18n::s('To highlight this category in lists');
 	$fields[] = array($label, $input, $hint);
 

@@ -1717,10 +1717,6 @@ function render_skin($with_last_modified=TRUE) {
 	if($whole_rendering)
 	    Page::load_style('included/browser/css/redmond/jquery-ui-1.12.1.custom.min.css');
 
-	// activate jscolor, if available
-	if(isset($context['javascript']['jscolor']))
-		Page::defer_script('included/jscolor/jscolor.min.js');
-
 	// activate OpenTok, if required
 	if(isset($context['javascript']['opentok']))
 		Page::load_script('http://static.opentok.com/v0.91/js/TB.min.js');
