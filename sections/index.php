@@ -84,6 +84,10 @@ $items_per_page = 50;
 // the title of the page
 $context['page_title'] = i18n::s('Site map');
 
+// a meta description of its own, else the page would take the one of the front page
+if($context['site_name'])
+	$context['page_meta'] = sprintf(i18n::s('Site map of %s'), strip_tags($context['site_name']));
+
 // count root sections that are listed below
 $count = Sections::count_for_anchor(NULL, TRUE);
 

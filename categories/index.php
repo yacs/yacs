@@ -60,6 +60,10 @@ load_skin('site_taxonomy');
 // the title of the page
 $context['page_title'] = i18n::s('Categories');
 
+// a meta description of its own, else the page would take the one of the front page
+if($context['site_name'])
+	$context['page_meta'] = sprintf(i18n::s('All categories of %s'), strip_tags($context['site_name']));
+
 // count categories in the database
 $stats = Categories::stat_for_anchor(NULL);
 
