@@ -118,10 +118,10 @@ Class jssor {
         $slider .= '<div id="slider'.$slidenum.'"><div id="slider'.$slidenum.'_container" class="sor-container'.$moreclass.'" >'."\n";
         
         // loading screen, if required
-        if(isset($option['loading_screen'])) {
+        if(isset($options['loading_screen'])) {
             $slider .= '<!-- Loading Screen -->'."\n"
                     .  '<div data-u="loading" class="sor-loading">'."\n"
-                    .  $option['loading_screen']."\n"
+                    .  $options['loading_screen']."\n"
                     .  '</div>'."\n";
         }
         
@@ -330,7 +330,12 @@ Class jssor {
         
         $js_script .= 
                 'if(sliderW)'."\n"
-              . '   slider'.$id.'_jssor.$ScaleWidth(Math.min(sliderW, 1920));'."\n"
+              . '{  slider'.$id.'_jssor.$ScaleWidth(Math.min(sliderW, 1920));'."\n"
+              // the thumbnail bar hangs below the container, and is scaled with it:
+              // reserve its actual height, else it covers the following content
+              . '   var c = slider'.$id.'_jssor.$Elmt, n = c.querySelector("[data-u=thumbnavigator]");'."\n"
+              . '   if(n) c.style.marginBottom = (Math.max(0, Math.ceil(n.getBoundingClientRect().bottom - c.getBoundingClientRect().bottom)) + 12) + "px";'."\n"
+              . '}'."\n"
               . 'else'."\n"
               . '   window.setTimeout(ScaleSlider'.$id.', 30);'."\n";
         
