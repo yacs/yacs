@@ -155,7 +155,7 @@ Class jplayer {
         
         $js_options['errorAlerts']      = $debug;
         $js_options['warningAlerts']    = $debug;
-        $js_options['swfPath']          = "'".$context['path_to_root'].'included/jplayer'."'";
+        $js_options['swfPath']          = "'".$context['url_to_root'].'included/jplayer'."'";
         $js_options['wmode']            = "'window'";
         $js_options['keyEnabled']       = "true";
         $js_options['remainingDuration']= "true";
