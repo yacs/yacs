@@ -159,6 +159,88 @@ class Safe {
 	}
 
 	/**
+	 * extract a tar archive, compressed or not
+	 *
+	 * Based on PharData, which comes with PHP: entries that would land out of
+	 * the target (absolute paths, '..') are dropped by Phar, and symbolic links
+	 * are not followed. Only regular files are written.
+	 *
+	 * PharData guesses the format from the extension of the file. An uploaded
+	 * file has no extension, so the original name of the archive is given
+	 * apart, and the archive is copied first under a recognized name.
+	 *
+	 * @param string path to the archive
+	 * @param string original name of the archive, for its extension: .tar, .tar.gz, .tgz, .tar.bz2, .bz2...
+	 * @param string absolute path of the target directory
+	 * @param string leading directory to remove from paths, if any, e.g., 'yacs'
+	 * @return int number of extracted files, or FALSE on error
+	 */
+	public static function extract_tar($archive, $name, $target, $strip='') {
+		global $context;
+
+		// the library comes with PHP, but may be disabled
+		if(!class_exists('PharData'))
+			return FALSE;
+
+		// an extension that PharData recognizes
+		if(preg_match('/\.(tar\.gz|tgz|gz)$/i', $name))
+			$extension = '.tar.gz';
+		elseif(preg_match('/\.(tar\.bz2|tbz2?|bz2)$/i', $name))
+			$extension = '.tar.bz2';
+		elseif(preg_match('/\.tar$/i', $name))
+			$extension = '.tar';
+		else
+			return FALSE;
+
+		// a copy with this extension, removed at the end
+		$copy = $context['path_to_root'].'temporary/extract_'.bin2hex(random_bytes(8)).$extension;
+		if(!copy($archive, $copy))
+			return FALSE;
+
+		$count = 0;
+		$strip = trim($strip, '/');
+		$target = rtrim($target, '/');
+		try {
+			$tar = new PharData($copy);
+			$base = 'phar://'.$tar->getPath().'/';
+
+			foreach(new RecursiveIteratorIterator($tar) as $entry) {
+
+				// path inside the archive
+				$path = substr($entry->getPathname(), strlen($base));
+				if($strip && !strncmp($path, $strip.'/', strlen($strip) + 1))
+					$path = substr($path, strlen($strip) + 1);
+
+				// Phar drops unsafe entries already -- check again before writing
+				if(($path === '') || ($path[0] == '/') || preg_match('#(^|/)\.\.(/|$)#', $path) || (strpos($path, "\0") !== FALSE))
+					continue;
+
+				// regular files only -- Phar cannot read symbolic links
+				if(($content = @file_get_contents($entry->getPathname())) === FALSE)
+					continue;
+
+				// write the file
+				$file = $target.'/'.$path;
+				if(!is_dir(dirname($file)) && !mkdir(dirname($file), 0755, TRUE))
+					throw new Exception('cannot create '.dirname($path));
+				if(file_put_contents($file, $content) === FALSE)
+					throw new Exception('cannot write '.$path);
+				$count++;
+			}
+
+		} catch(Exception $e) {
+			if(is_callable(array('Logger', 'error')))
+				Logger::error($e->getMessage());
+			$count = FALSE;
+		}
+
+		// done
+		unset($tar);
+		unlink($copy);
+		return $count;
+	}
+
+	/**
 	 * make an array out of a file
 	 *
 	 * @param string the file

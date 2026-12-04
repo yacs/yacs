@@ -94,21 +94,16 @@ elseif(!Surfer::is_associate()) {
                                 
                                 $zipfile->close();
 
-			// ensure we have the external library to explode other kinds of archives
-			} elseif(!is_readable('../included/tar.php'))
+			// ensure we can explode other kinds of archives
+			} elseif(!class_exists('PharData'))
 					Logger::error(i18n::s('Impossible to extract files.'));
 
 			// explode the archive
-			else {
-				include_once $context['path_to_root'].'included/tar.php';
-				$handle = new Archive_Tar($temporary);
+			elseif(Safe::extract_tar($temporary, $name, $context['path_to_root']) !== FALSE)
+				$success = TRUE;
 
-				if($handle->extract($context['path_to_root']))
-					$success = TRUE;
-				else
-					Logger::error(sprintf(i18n::s('Error while processing %s.'), isset($name)?$name:basename($temporary)));
-
-			}
+			else
+				Logger::error(sprintf(i18n::s('Error while processing %s.'), isset($name)?$name:basename($temporary)));
 
 			// everything went fine
 			if($success) {

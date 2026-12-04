@@ -150,20 +150,16 @@ if($id) {
 		} else
 			Logger::error(sprintf(i18n::s('Nothing has been extracted from %s.'), $external_id));
 
-	// ensure we have the external library to explode other kinds of archives
-	} elseif(!is_readable('../included/tar.php'))
+	// ensure we can explode other kinds of archives
+	} elseif(!class_exists('PharData'))
 		Logger::error(i18n::s('Impossible to extract files.'));
 
-	// explode the archive
-	else {
-		include_once $context['path_to_root'].'included/tar.php';
-		$handle = new Archive_Tar($id);
+	// explode the archive --strip yacs from path, if any
+	elseif(Safe::extract_tar($id, isset($external_id)?$external_id:basename($id), $context['path_to_root'].'scripts/staging', 'yacs') !== FALSE)
+		$success = TRUE;
 
-		if($handle->extractModify($context['path_to_root'].'scripts/staging', 'yacs'))
-			$success = TRUE;
-		else
-			Logger::error(sprintf(i18n::s('Impossible to complete update of the staging store from %s'), basename($external_id)));
-	}
+	else
+		Logger::error(sprintf(i18n::s('Impossible to complete update of the staging store from %s'), basename($external_id)));
 
 	// everything went fine
 	if($success) {

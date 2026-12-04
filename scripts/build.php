@@ -371,7 +371,7 @@ elseif(!Surfer::is_associate()) {
                 if($zipfile->addFile(Safe::realpath($file), 'yacs/'.$file)) {
                 
                         // to be included in tar file as well
-                        $all_files[] = $file_path.$file;
+                        $all_files[] = $file;
                 } else
 			$context['text'] .= BR.'cannot read '.$file_path.$file;
 
@@ -387,13 +387,23 @@ elseif(!Surfer::is_associate()) {
         
         $context['text'] .= BR.Skin::build_link($file_name.'.zip', $file_name.'.zip', 'basic');
 
-	// start the tar file
-	include_once '../included/tar.php';
-	$tarfile = new Archive_Tar($context['path_to_root'].$file_name.'.tgz');
-
-	// extend the tar file as well
-	if($tarfile->createModify($all_files, '', $file_path))
-		$context['text'] .= BR.Skin::build_link($file_name.'.tgz', $file_name.'.tgz', 'basic');
+	// the same files in a compressed tar archive, without the leading yacs directory
+	if(class_exists('PharData')) {
+		$tar_name = $context['path_to_root'].$file_name.'.tar';
+		Safe::unlink($file_name.'.tar');
+		Safe::unlink($file_name.'.tgz');
+		try {
+			$tarfile = new PharData($tar_name);
+			foreach($all_files as $file)
+				$tarfile->addFile($file_path.$file, $file);
+			$tarfile->compress(Phar::GZ, '.tgz');
+			unset($tarfile);
+			Phar::unlinkArchive($tar_name);
+			$context['text'] .= BR.Skin::build_link($file_name.'.tgz', $file_name.'.tgz', 'basic');
+		} catch(Exception $e) {
+			$context['text'] .= BR.'cannot write '.$file_name.'.tgz';
+		}
+	}
 
 	$context['text'] .= "</p>\n";
 
