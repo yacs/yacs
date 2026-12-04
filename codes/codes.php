@@ -2222,6 +2222,9 @@ Class Codes {
 	public static function strip($text, $suppress_all_brackets=TRUE) {
 		global $context;
 
+                // sanity check
+                if(empty($text)) return '';
+                
 		// suppress pairing codes
 		$output = preg_replace('#\[(\w+?)[^\]]*\](.*?)\[\/\1\]#s', '${2}', $text);
 
