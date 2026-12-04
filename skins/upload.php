@@ -109,7 +109,7 @@ if($id) {
                 $open = $zipfile->open(safe::realpath($id));
                 
 		// extract archive components and save them in mentioned directory
-		if($open && $zipfile->extractTo(safe::realpath('skin'))) {
+		if($open && $zipfile->extractTo($context['path_to_root'].'skins')) {
                         $context['text'] .= '<p>'.sprintf(i18n::s('%d files have been extracted.'), $zipfile->numFiles)."</p>\n";
 			$success = TRUE;
 		} else
