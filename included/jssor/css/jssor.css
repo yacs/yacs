@@ -177,4 +177,6 @@
             height: 73px !important;
         }
         
-        .sor-container.wthumbs {margin-bottom : 75px;}
+        /* room for the thumbnail bar (74px) plus a gap, for unscaled sliders;
+           scaled ones get their exact margin from ScaleSlider in jssor.php */
+        .sor-container.wthumbs {margin-bottom : 86px;}
