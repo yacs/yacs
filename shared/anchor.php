@@ -670,10 +670,12 @@ abstract class Anchor {
          * Get the plain-text description used to share this page
          *
          * @see get_opengraph(), get_structured_data()
+         * @see shared/global.php Page::meta()
          *
+         * @param boolean TRUE to use the site description when the page has none
          * @return string, possibly empty
          */
-        function get_share_description() {
+        function get_share_description($with_site_fallback=TRUE) {
             global $context;
 
             $desc = '';
@@ -681,7 +683,7 @@ abstract class Anchor {
                     $desc = $intro;                                             // use intro
             elseif($description = $this->get_value('description'))
                     $desc = Skin::strip($description, 30);                      // use part of description
-            elseif(isset($context['site_description']) && $context['site_description'])
+            elseif($with_site_fallback && isset($context['site_description']) && $context['site_description'])
                     $desc = $context['site_description'];                       // use site description
 
             if(!$desc)

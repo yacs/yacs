@@ -1561,10 +1561,22 @@ function render_skin($with_last_modified=TRUE) {
             // meta-links to alternate language
             $metas = array_merge($metas, Page::meta_hreflang());
 
+	    // the entity displayed by this page, if any
+	    $entity = NULL;
+	    if($context['current_item'] && $context['current_action'] === 'view'
+		&& !is_object($entity = Anchors::get($context['current_item'])))
+		    $entity = NULL;
+
 	    // page meta description
             $meta_desc = '';
 	    if(isset($context['page_meta']) && $context['page_meta']) {
                     $meta_desc = encode_field(strip_tags(Codes::beautify_meta_desc($context['page_meta'])));
+
+	    // an entity without introduction: use its description, else no tag at all,
+	    // because the site description would make it a duplicate of the front page
+	    } elseif($entity) {
+                    $meta_desc = encode_field($entity->get_share_description(FALSE));
+
 	    } elseif(isset($context['site_description']) && $context['site_description']) {
                     $meta_desc = encode_field(strip_tags(Codes::beautify_meta_desc($context['site_description'])));
 	    }
@@ -1592,8 +1604,7 @@ function render_skin($with_last_modified=TRUE) {
 	    }
             
             // opengraph metadata, and structured data for search engines
-            if($context['current_item'] && $context['current_action'] === 'view'
-                && is_object($entity = Anchors::get($context['current_item']))) {
+            if($entity) {
                 $metas = array_merge($metas, $entity->get_opengraph());
                 $metas = array_merge($metas, $entity->get_structured_data());
             }

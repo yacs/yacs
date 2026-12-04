@@ -67,6 +67,9 @@ switch ($error) {
 // 401 - Unauthorized
 case '401':
 
+	// tell browsers and robots, else the page is served with status 200
+	Safe::header('Status: 401 Unauthorized', TRUE, 401);
+
 	// page title
 	$context['page_title'] = i18n::s('You are not authorized to access this page (401)');
 
@@ -90,6 +93,9 @@ case '401':
 
 // 403 - Forbidden
 case '403':
+
+	// tell browsers and robots, else the page is served with status 200
+	Safe::header('Status: 403 Forbidden', TRUE, 403);
 
 	// page title
 	$context['page_title'] = i18n::s('Access to this page is forbidden (403)');
@@ -115,6 +121,9 @@ case '403':
 // 404 - Not Found
 case '404':
 default:
+
+	// tell browsers and robots, else the page is served with status 200 (soft 404)
+	Safe::header('Status: 404 Not Found', TRUE, 404);
 
 	// the title of the page
 	$context['page_title'] = i18n::s('Page not found (404)');

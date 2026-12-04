@@ -267,6 +267,13 @@ if(!isset($item['id'])) {
 	// a meta link to a description page (actually, rdf)
 	$context['page_header'] .= "\n".'<link rel="meta" href="'.$context['url_to_root'].Categories::get_url($item['id'], 'describe').'" title="Meta Information" type="application/rdf+xml" />';
 
+	// weekly and monthly archives, and the categories they contain, are lists of pages
+	// that are already listed elsewhere -- robots follow the links, but do not index the lists
+	if(isset($item['nick_name']) && $item['nick_name']
+		&& (in_array($item['nick_name'], array(i18n::c('weekly'), i18n::c('monthly')))
+			|| !strncmp($item['nick_name'], 'week ', 5) || !strncmp($item['nick_name'], 'month ', 6)))
+		$context->sif('robots', 'noindex,follow');
+
 	// set specific headers
 	if(isset($item['introduction']) && $item['introduction'])
 		$context['page_meta'] = strip_tags(Codes::beautify_introduction($item['introduction']));

@@ -115,8 +115,8 @@ Class Codes {
 		if(is_callable(array('Smileys', 'render_smileys')))
 			$text = Smileys::render_smileys($text);
 
-		// relocate images
-		$text = str_replace('"skins/', '"'.$context['path_to_root'].'skins/', $text);
+		// relocate images -- web path, not disk path, else server directories leak in pages
+		$text = str_replace('"skins/', '"'.$context['url_to_root'].'skins/', $text);
 
 		//
 		// adjust end of lines
