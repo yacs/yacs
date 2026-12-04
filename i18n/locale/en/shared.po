@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: YACS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 20:59+0100\n"
+"POT-Creation-Date: 2026-12-04 12:21+0100\n"
 "PO-Revision-Date: 2026-11-24 07:41+0100\n"
 "Last-Translator: Alexis Raimbault <rair@cybermedium.info>\n"
 "Language-Team: Bernard Paques\n"
@@ -221,7 +221,7 @@ msgstr "This form has expired. Please reload the page, then submit it again."
 msgid "View the category"
 msgstr "View the category"
 
-#: shared/global.php:1752
+#: shared/global.php:1759
 msgid "ACCEPT COOKIES"
 msgstr "ACCEPT COOKIES"
 
@@ -343,7 +343,7 @@ msgstr "monthly"
 msgid "PDF export created by YACS"
 msgstr "PDF export created by YACS"
 
-#: shared/safe.php:1000
+#: shared/safe.php:1082
 #, php-format
 msgid "Redirecting to %s"
 msgstr "Redirecting to %s"
@@ -476,7 +476,7 @@ msgstr "My pages"
 msgid "All pages"
 msgstr "All pages"
 
-#: shared/surfer.php:943
+#: shared/surfer.php:946
 msgid "Robot stopper"
 msgstr "Robot stopper"
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: YACS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 20:59+0100\n"
+"POT-Creation-Date: 2026-12-04 12:21+0100\n"
 "PO-Revision-Date: 2020-10-06 10:56+0200\n"
 "Last-Translator: Alexis Raimbault <rair@cybermedium.info>\n"
 "Language-Team: Bernard Paques\n"
@@ -673,19 +673,19 @@ msgid "Editor"
 msgstr "Editor"
 
 #: skins/configure.php:742 skins/edit.php:186 skins/skin_skeleton.php:3280
-#: skins/upload.php:167
+#: skins/upload.php:162
 msgid "Submit"
 msgstr "Submit"
 
 #: skins/configure.php:742 skins/derive.php:296 skins/edit.php:186
-#: skins/upload.php:167
+#: skins/upload.php:162
 msgid "Press [s] to submit data"
 msgstr "Press [s] to submit data"
 
 #: skins/configure.php:750 skins/configure.php:901 skins/derive.php:51
 #: skins/derive.php:230 skins/edit.php:48 skins/edit.php:102
 #: skins/index.php:130 skins/test.php:131 skins/test.php:158 skins/test.php:276
-#: skins/upload.php:35 skins/upload.php:142
+#: skins/upload.php:35 skins/upload.php:137
 msgid "Themes"
 msgstr "Themes"
 
@@ -808,7 +808,7 @@ msgstr "%s has been copied"
 msgid "Operation has failed."
 msgstr "Operation has failed."
 
-#: skins/derive.php:222 skins/upload.php:138
+#: skins/derive.php:222 skins/upload.php:133
 msgid "Congratulations, themes have been updated."
 msgstr "Congratulations, themes have been updated."
 
@@ -861,17 +861,17 @@ msgstr "Step 3- Do the job"
 msgid "Copy and transcode files"
 msgstr "Copy and transcode files"
 
-#: skins/derive.php:304 skins/upload.php:216
+#: skins/derive.php:304 skins/upload.php:211
 #, php-format
 msgid "For more information on skins, visit %s"
 msgstr "For more information on skins, visit %s"
 
-#: skins/derive.php:304 skins/page.php:638 skins/upload.php:216
+#: skins/derive.php:304 skins/page.php:638 skins/upload.php:211
 #: skins/starterfive/template.php:131
 msgid "http://www.yacs.fr/"
 msgstr "http://www.yacs.fr/"
 
-#: skins/derive.php:305 skins/page.php:59 skins/upload.php:217
+#: skins/derive.php:305 skins/page.php:59 skins/upload.php:212
 msgid "Help"
 msgstr "Help"
 
@@ -1644,30 +1644,30 @@ msgstr "Nothing has been extracted from %s."
 msgid "Impossible to extract files."
 msgstr "Impossible to extract files."
 
-#: skins/upload.php:132
+#: skins/upload.php:129
 #, php-format
 msgid "Error while processing %s."
 msgstr "Error while processing %s."
 
-#: skins/upload.php:139
+#: skins/upload.php:134
 msgid "You can now visit the index of themes, and select the one you prefer."
 msgstr "You can now visit the index of themes, and select the one you prefer."
 
-#: skins/upload.php:154
+#: skins/upload.php:149
 msgid ""
 "This script allows you to install or update a theme for your YACS server."
 msgstr ""
 "This script allows you to install or update a theme for your YACS server."
 
-#: skins/upload.php:160
+#: skins/upload.php:155
 msgid "Select the archive file that you want to install remotely."
 msgstr "Select the archive file that you want to install remotely."
 
-#: skins/upload.php:164
+#: skins/upload.php:159
 msgid "bytes"
 msgstr "bytes"
 
-#: skins/upload.php:176
+#: skins/upload.php:171
 msgid ""
 "Alternatively, this script is able to handle archives that have been put in "
 "the directory <code>inbox/skins</code>."
@@ -1675,7 +1675,7 @@ msgstr ""
 "Alternatively, this script is able to handle archives that have been put in "
 "the directory <code>inbox/skins</code>."
 
-#: skins/upload.php:210
+#: skins/upload.php:205
 #, php-format
 msgid "Install skin %s"
 msgstr "Install skin %s"

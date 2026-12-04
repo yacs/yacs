@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: YACS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 20:59+0100\n"
+"POT-Creation-Date: 2026-12-04 12:21+0100\n"
 "PO-Revision-Date: 2026-11-24 08:08+0100\n"
 "Last-Translator: Alexis Raimbault <rair@cybermedium.info>\n"
 "Language-Team: Bernard Paques\n"
@@ -283,9 +283,9 @@ msgstr "To load template_foo_bar.php instead of the regular template"
 msgid "You may combine several keywords:"
 msgstr "You may combine several keywords:"
 
-#: articles/articles.php:1086 articles/articles.php:3109
-#: articles/articles.php:3252 articles/articles.php:3392
-#: articles/articles.php:3606 articles/articles.php:3920
+#: articles/articles.php:1086 articles/articles.php:3110
+#: articles/articles.php:3253 articles/articles.php:3393
+#: articles/articles.php:3607 articles/articles.php:3921
 #: articles/element.php:96
 msgid "No item has the provided id."
 msgstr "No item has the provided id."
@@ -334,17 +334,17 @@ msgstr "Update: %s"
 msgid "Updated by %s in %s"
 msgstr "Updated by %s in %s"
 
-#: articles/articles.php:2884 articles/articles.php:3115
+#: articles/articles.php:2885 articles/articles.php:3116
 msgid "No title has been provided."
 msgstr "No title has been provided."
 
-#: articles/articles.php:2893 articles/articles.php:3124
-#: articles/articles.php:3267 articles/edit.php:264 articles/move.php:102
+#: articles/articles.php:2894 articles/articles.php:3125
+#: articles/articles.php:3268 articles/edit.php:264 articles/move.php:102
 #: articles/publish.php:107
 msgid "No anchor has been found."
 msgstr "No anchor has been found."
 
-#: articles/articles.php:3639 articles/articles.php:3664
+#: articles/articles.php:3640 articles/articles.php:3665
 #, php-format
 msgid "\"%s\" is not a valid date"
 msgstr "\"%s\" is not a valid date"
@@ -368,7 +368,7 @@ msgstr "Maintenance"
 #: articles/mail.php:98 articles/move.php:89 articles/move.php:115
 #: articles/own.php:59 articles/own.php:74 articles/print.php:55
 #: articles/print.php:70 articles/publish.php:98 articles/publish.php:118
-#: articles/publish.php:123 articles/rate.php:96 articles/rate.php:111
+#: articles/publish.php:123 articles/rate.php:99 articles/rate.php:114
 #: articles/stamp.php:84 articles/stamp.php:99 articles/unpublish.php:64
 #: articles/unpublish.php:79
 msgid "You are not allowed to perform this operation."
@@ -480,7 +480,7 @@ msgid "Copy of %s"
 msgstr "Copy of %s"
 
 #: articles/duplicate.php:142 articles/edit_as_simple.php:87
-#: articles/edit_as_thread.php:82 articles/edit.php:463 articles/rate.php:186
+#: articles/edit_as_thread.php:82 articles/edit.php:463 articles/rate.php:180
 msgid "Thank you for your contribution"
 msgstr "Thank you for your contribution"
 
@@ -924,7 +924,7 @@ msgid "Please carefully select a model for your page."
 msgstr "Please carefully select a model for your page."
 
 #: articles/edit.php:606 articles/invite.php:418 articles/own.php:113
-#: articles/publish.php:248 articles/view_as_chat.php:245
+#: articles/publish.php:248 articles/rate.php:147 articles/view_as_chat.php:245
 msgid "Submit"
 msgstr "Submit"
 
@@ -1529,7 +1529,7 @@ msgstr "The page has been successfully published."
 msgid "Where do you want to go now?"
 msgstr "Where do you want to go now?"
 
-#: articles/publish.php:165 articles/rate.php:193
+#: articles/publish.php:165 articles/rate.php:187
 msgid "Back to main page"
 msgstr "Back to main page"
 
@@ -1566,25 +1566,25 @@ msgstr "Use this field to limit the life time of published pages."
 msgid "Notify my followers"
 msgstr "Notify my followers"
 
-#: articles/rate.php:91
+#: articles/rate.php:94
 #, php-format
 msgid "Rate: %s"
 msgstr "Rate: %s"
 
-#: articles/rate.php:116
+#: articles/rate.php:119
 msgid "You have already rated this page."
 msgstr "You have already rated this page."
 
-#: articles/rate.php:123
+#: articles/rate.php:126
 #, php-format
 msgid "You are rating: %s"
 msgstr "You are rating: %s"
 
-#: articles/rate.php:126
+#: articles/rate.php:139
 msgid "What do you think of this page?"
 msgstr "What do you think of this page?"
 
-#: articles/rate.php:137
+#: articles/rate.php:140
 msgid "Excellent"
 msgstr "Excellent"
 
@@ -1592,19 +1592,19 @@ msgstr "Excellent"
 msgid "Good"
 msgstr "Good"
 
-#: articles/rate.php:143
+#: articles/rate.php:140
 msgid "Average"
 msgstr "Average"
 
-#: articles/rate.php:146
+#: articles/rate.php:140
 msgid "Poor"
 msgstr "Poor"
 
-#: articles/rate.php:149
+#: articles/rate.php:140
 msgid "Forget it"
 msgstr "Forget it"
 
-#: articles/rate.php:196
+#: articles/rate.php:190
 msgid "Go to the front page"
 msgstr "Go to the front page"
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: YACS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 20:59+0100\n"
+"POT-Creation-Date: 2026-12-04 12:21+0100\n"
 "PO-Revision-Date: 2026-11-24 07:36+0100\n"
 "Last-Translator: Alexis Raimbault <rair@cybermedium.info>\n"
 "Language-Team: Agnès Rambaud, Bernard Paques\n"
@@ -248,53 +248,53 @@ msgstr "Où voulez-vous aller à présent ?"
 msgid "Configure again"
 msgstr "Configurer de nouveau"
 
-#: error.php:71
+#: error.php:74
 msgid "You are not authorized to access this page (401)"
 msgstr "Vous n'êtes pas autorisé à consulter cette page (401)"
 
-#: error.php:74 error.php:98
+#: error.php:77 error.php:104
 #, php-format
 msgid "We're sorry. You are not authorized to view %s"
 msgstr "Nous sommes désolés. Vous n'êtes pas autorisé à consulter %s"
 
-#: error.php:78
+#: error.php:81
 #, php-format
 msgid "Unauthorized (401) at %s"
 msgstr "Accès refusé (401) à %s"
 
-#: error.php:95
+#: error.php:101
 msgid "Access to this page is forbidden (403)"
 msgstr "L'accès à cette page est interdit (403)"
 
-#: error.php:102
+#: error.php:108
 #, php-format
 msgid "Forbidden (403) at %s"
 msgstr "Accès interdit (403) à %s"
 
-#: error.php:120
+#: error.php:129
 msgid "Page not found (404)"
 msgstr "Page inconnue (404)"
 
-#: error.php:123
+#: error.php:132
 #, php-format
 msgid "We're sorry. The page you requested doesn't exist on this server %s"
 msgstr "Désolé. La page demandée n'existe pas sur ce serveur %s"
 
-#: error.php:126
+#: error.php:135
 msgid "Check the address"
 msgstr "Vérifiez l'adresse"
 
-#: error.php:126
+#: error.php:135
 msgid "Normally we are not using upper case letters, and no spacing sign."
 msgstr ""
 "Normalement nous préférons les caractères minuscules, et évitons les signes "
 "d'espacement."
 
-#: error.php:129
+#: error.php:138
 msgid "Update your bookmark"
 msgstr "Modifiez vos signets"
 
-#: error.php:130
+#: error.php:139
 #, php-format
 msgid ""
 "It is likely that we have changed the content of this site without warning "
@@ -303,28 +303,28 @@ msgstr ""
 "Il est possible que nous ayons modifié le contenu de ce site sans vous en "
 "avertir. Merci de naviguer à partir de %s pour rafraichir vos signets."
 
-#: error.php:130
+#: error.php:139
 msgid "the site front page"
 msgstr "la page d'accueil"
 
-#: error.php:133 go.php:151 query.php:182 search.php:96
+#: error.php:142 go.php:151 query.php:182 search.php:96
 msgid "Search"
 msgstr "Recherche"
 
-#: error.php:134
+#: error.php:143
 #, php-format
 msgid "Type one or several words in %s."
 msgstr "Tapez un ou plusieurs mots dans %s."
 
-#: error.php:134
+#: error.php:143
 msgid "the searching form"
 msgstr "le formulaire de recherche"
 
-#: error.php:137
+#: error.php:146
 msgid "Browse index pages"
 msgstr "Parcourez les index"
 
-#: error.php:138
+#: error.php:147
 #, php-format
 msgid ""
 "Index of %1$s, %2$s, %3$s and %4$s will show you instantaneously the "
@@ -335,23 +335,23 @@ msgstr ""
 "les pages nouvelles. Ceci est un moyen efficace d'atteindre l'information "
 "que vous recherchez."
 
-#: error.php:138
+#: error.php:147
 msgid "pages"
 msgstr "pages"
 
-#: error.php:138
+#: error.php:147
 msgid "files"
 msgstr "fichiers"
 
-#: error.php:138
+#: error.php:147
 msgid "comments"
 msgstr "commentaires"
 
-#: error.php:138
+#: error.php:147
 msgid "people"
 msgstr "personnes"
 
-#: error.php:146
+#: error.php:155
 #, php-format
 msgid "Page not found (404) at %s"
 msgstr "Page introuvable (404) à %s"
@@ -2322,8 +2322,8 @@ msgstr ""
 
 #~ msgid ""
 #~ "<hr><p>If you have any questions or comments about our privacy policy, or "
-#~ "would like more information about a particular category, please <a "
-#~ "href=\"about.php\">get in touch</a> with us.</p>"
+#~ "would like more information about a particular category, please <a href="
+#~ "\"about.php\">get in touch</a> with us.</p>"
 #~ msgstr ""
 #~ "<hr><p>Si vous avez des questions ou des commentaires à propos de ces "
 #~ "règles de confidentialité, ou si vous souhaitez détailler un élément "

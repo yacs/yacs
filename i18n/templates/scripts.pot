@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 08:15+0100\n"
+"POT-Creation-Date: 2026-12-04 12:28+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,12 +19,12 @@ msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
 #: scripts/browse.php:62 scripts/build.php:83 scripts/build.php:98
-#: scripts/build.php:405 scripts/check.php:32 scripts/check.php:51
+#: scripts/build.php:415 scripts/check.php:32 scripts/check.php:51
 #: scripts/compare.php:40 scripts/configure.php:43 scripts/configure.php:101
 #: scripts/configure.php:164 scripts/fetch.php:62 scripts/index.php:87
 #: scripts/parse.php:48 scripts/parse.php:80 scripts/stage.php:48
 #: scripts/update.php:54 scripts/update.php:73 scripts/update.php:209
-#: scripts/update.php:392 scripts/upload.php:30 scripts/upload.php:118
+#: scripts/update.php:392 scripts/upload.php:30 scripts/upload.php:113
 #: scripts/validate.php:32 scripts/validate.php:55 scripts/view.php:56
 #: scripts/view.php:102
 msgid "Server software"
@@ -193,12 +193,12 @@ msgstr ""
 msgid "On-going archive preparation..."
 msgstr ""
 
-#: scripts/build.php:402 scripts/run_once.php:215 scripts/validate.php:232
+#: scripts/build.php:412 scripts/run_once.php:215 scripts/validate.php:232
 #, php-format
 msgid "Script terminated in %.2f seconds."
 msgstr ""
 
-#: scripts/build.php:409
+#: scripts/build.php:419
 msgid "The reference store has been rebuilt"
 msgstr ""
 
@@ -313,11 +313,11 @@ msgid ""
 "duplicated at the upper directory as well"
 msgstr ""
 
-#: scripts/configure.php:93 scripts/stage.php:180 scripts/upload.php:144
+#: scripts/configure.php:93 scripts/stage.php:199 scripts/upload.php:139
 msgid "Submit"
 msgstr ""
 
-#: scripts/configure.php:93 scripts/stage.php:180 scripts/upload.php:144
+#: scripts/configure.php:93 scripts/stage.php:199 scripts/upload.php:139
 msgid "Press [s] to submit data"
 msgstr ""
 
@@ -506,40 +506,40 @@ msgstr ""
 msgid "Possible file attack."
 msgstr ""
 
-#: scripts/stage.php:123 scripts/upload.php:90
+#: scripts/stage.php:148 scripts/upload.php:90
 #, php-format
 msgid "%d files have been extracted."
 msgstr ""
 
-#: scripts/stage.php:126 scripts/upload.php:93
+#: scripts/stage.php:151 scripts/upload.php:93
 #, php-format
 msgid "Nothing has been extracted from %s."
 msgstr ""
 
-#: scripts/stage.php:132 scripts/upload.php:99
+#: scripts/stage.php:155 scripts/upload.php:99
 msgid "Impossible to extract files."
 msgstr ""
 
-#: scripts/stage.php:142
+#: scripts/stage.php:162
 #, php-format
 msgid "Impossible to complete update of the staging store from %s"
 msgstr ""
 
-#: scripts/stage.php:147
+#: scripts/stage.php:166
 msgid "The staging directory has been updated."
 msgstr ""
 
-#: scripts/stage.php:151
+#: scripts/stage.php:170
 msgid "Review staged scripts before the update"
 msgstr ""
 
-#: scripts/stage.php:160
+#: scripts/stage.php:179
 msgid ""
 "This script allows you to stage new scripts that will then be used to update "
 "your YACS server."
 msgstr ""
 
-#: scripts/stage.php:164
+#: scripts/stage.php:183
 #, php-format
 msgid ""
 "Extended processing time is not allowed on this server. In case of trouble, "
@@ -548,63 +548,63 @@ msgid ""
 "completed, jump to %s to complete the software update."
 msgstr ""
 
-#: scripts/stage.php:164
+#: scripts/stage.php:183
 msgid "the update script"
 msgstr ""
 
-#: scripts/stage.php:167
+#: scripts/stage.php:186
 msgid "Direct upload"
 msgstr ""
 
-#: scripts/stage.php:170
+#: scripts/stage.php:189
 msgid "Pick-up and upload the archive file to use for the upgrade."
 msgstr ""
 
-#: scripts/stage.php:177 scripts/upload.php:141
+#: scripts/stage.php:196 scripts/upload.php:136
 msgid "bytes"
 msgstr ""
 
-#: scripts/stage.php:186
+#: scripts/stage.php:205
 msgid ""
 "The upload will start on your click. Then the archive will be exploded to "
 "stage files. You may have to wait for minutes before getting a response "
 "displayed."
 msgstr ""
 
-#: scripts/stage.php:189
+#: scripts/stage.php:208
 msgid "Indirect upload"
 msgstr ""
 
-#: scripts/stage.php:192
+#: scripts/stage.php:211
 #, php-format
 msgid ""
 "If the file is too large for the web, you can upload it by yourself, for "
 "example with FTP, in the directory %s."
 msgstr ""
 
-#: scripts/stage.php:226
+#: scripts/stage.php:245
 #, php-format
 msgid "Install release %s"
 msgstr ""
 
-#: scripts/stage.php:231
+#: scripts/stage.php:250
 msgid ""
 "Click to explode the selected archive. You may have to wait for some time "
 "before getting a response displayed."
 msgstr ""
 
-#: scripts/stage.php:236
+#: scripts/stage.php:255
 msgid "Direct staging"
 msgstr ""
 
-#: scripts/stage.php:239
+#: scripts/stage.php:258
 #, php-format
 msgid ""
 "Ultimately, you can populate the directory %s by yourself. On completion you "
 "can start the %s."
 msgstr ""
 
-#: scripts/stage.php:239
+#: scripts/stage.php:258
 msgid "update process"
 msgstr ""
 
@@ -734,24 +734,24 @@ msgid ""
 "Yes, I have checked every item and want to update scripts on this server"
 msgstr ""
 
-#: scripts/upload.php:109
+#: scripts/upload.php:106
 #, php-format
 msgid "Error while processing %s."
 msgstr ""
 
-#: scripts/upload.php:115
+#: scripts/upload.php:110
 msgid "Congratulations, the patch has been applied."
 msgstr ""
 
-#: scripts/upload.php:119
+#: scripts/upload.php:114
 msgid "Extensions"
 msgstr ""
 
-#: scripts/upload.php:120
+#: scripts/upload.php:115
 msgid "Database maintenance"
 msgstr ""
 
-#: scripts/upload.php:134
+#: scripts/upload.php:129
 msgid ""
 "This script allows you to upload an archive file and to extract its content "
 "to patch running scripts. Please note that any file may be modified during "

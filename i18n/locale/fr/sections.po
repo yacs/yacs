@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: YACS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 20:59+0100\n"
-"PO-Revision-Date: 2026-11-24 07:39+0100\n"
+"POT-Creation-Date: 2026-12-04 12:21+0100\n"
+"PO-Revision-Date: 2026-12-04 12:28+0100\n"
 "Last-Translator: Alexis Raimbault <rair@cybermedium.info>\n"
 "Language-Team: Agnès Rambaud, Bernard Paques\n"
 "Language: fr_FR\n"
@@ -22,14 +22,14 @@ msgstr ""
 msgid "Site map"
 msgstr "Carte du site"
 
-#: sections/check.php:30 sections/index.php:179
+#: sections/check.php:30 sections/index.php:183
 msgid "Maintenance"
 msgstr "Maintenance"
 
 #: sections/check.php:35 sections/delete.php:99 sections/describe.php:68
 #: sections/describe.php:90 sections/duplicate.php:70 sections/edit.php:137
 #: sections/edit.php:157 sections/export.php:65 sections/feed.php:108
-#: sections/index.php:97 sections/invite.php:110 sections/invite.php:130
+#: sections/index.php:101 sections/invite.php:110 sections/invite.php:130
 #: sections/lock.php:63 sections/lock.php:78 sections/mail.php:76
 #: sections/mail.php:96 sections/manage.php:237 sections/manage.php:252
 #: sections/manage.php:858 sections/new.php:74 sections/new.php:85
@@ -221,7 +221,7 @@ msgstr ""
 msgid "Edit: %s"
 msgstr "Modifier : %s"
 
-#: sections/edit.php:126 sections/index.php:177
+#: sections/edit.php:126 sections/index.php:181
 #: sections/layout_sections_as_tabs.php:213 sections/view_as_tabs.php:443
 #: sections/view_as_tabs.php:794 sections/view.php:1365 sections/view.php:1523
 msgid "Add a section"
@@ -879,7 +879,7 @@ msgstr "Les champs obligatoires sont signalés par un *"
 msgid "Use the %s to populate this server."
 msgstr "Utilisez l'%s pour peupler ce serveur."
 
-#: sections/edit.php:1191 sections/index.php:178
+#: sections/edit.php:1191 sections/index.php:182
 msgid "Content Assistant"
 msgstr "Assistant de contenu"
 
@@ -891,44 +891,49 @@ msgstr "Aide"
 msgid "RSS feed"
 msgstr "Fil RSS"
 
-#: sections/index.php:115
+#: sections/index.php:89
+#, php-format
+msgid "Site map of %s"
+msgstr "Carte du site %s"
+
+#: sections/index.php:119
 msgid "No regular section has been created yet."
 msgstr "Aucune section ordinaire n'a été créée."
 
-#: sections/index.php:124
+#: sections/index.php:128
 msgid "sections"
 msgstr "sections"
 
-#: sections/index.php:159 sections/sections.php:1369
+#: sections/index.php:163 sections/sections.php:1369
 #: sections/view_as_tabs.php:498 sections/view.php:1435
 msgid "Other sections"
 msgstr "Autres sections"
 
-#: sections/index.php:188
+#: sections/index.php:192
 msgid "Categories"
 msgstr "Catégories"
 
-#: sections/index.php:189
+#: sections/index.php:193
 msgid "Search"
 msgstr "Recherche"
 
-#: sections/index.php:190
+#: sections/index.php:194
 msgid "Help index"
 msgstr "Index de l'aide"
 
-#: sections/index.php:191
+#: sections/index.php:195
 msgid "Contact"
 msgstr "Contact"
 
-#: sections/index.php:192 sections/view.php:787
+#: sections/index.php:196 sections/view.php:787
 msgid "See also"
 msgstr "Voir aussi"
 
-#: sections/index.php:195
+#: sections/index.php:199
 msgid "monthly"
 msgstr "mensuel"
 
-#: sections/index.php:205
+#: sections/index.php:209
 msgid "View the category"
 msgstr "Voir la catégorie"
 

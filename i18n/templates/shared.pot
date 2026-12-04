@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 08:15+0100\n"
+"POT-Creation-Date: 2026-12-04 12:28+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -219,7 +219,7 @@ msgstr ""
 msgid "View the category"
 msgstr ""
 
-#: shared/global.php:1752
+#: shared/global.php:1759
 msgid "ACCEPT COOKIES"
 msgstr ""
 
@@ -331,7 +331,7 @@ msgstr ""
 msgid "PDF export created by YACS"
 msgstr ""
 
-#: shared/safe.php:1000
+#: shared/safe.php:1082
 #, php-format
 msgid "Redirecting to %s"
 msgstr ""
@@ -464,7 +464,7 @@ msgstr ""
 msgid "All pages"
 msgstr ""
 
-#: shared/surfer.php:943
+#: shared/surfer.php:946
 msgid "Robot stopper"
 msgstr ""
 

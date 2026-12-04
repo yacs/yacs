@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: YACS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 20:59+0100\n"
-"PO-Revision-Date: 2026-10-26 09:56+0100\n"
+"POT-Creation-Date: 2026-12-04 12:21+0100\n"
+"PO-Revision-Date: 2026-12-04 12:26+0100\n"
 "Last-Translator: Alexis Raimbault <rair@cybermedium.info>\n"
 "Language-Team: Bernard Paques\n"
 "Language: en_GB\n"
@@ -35,7 +35,7 @@ msgstr ""
 #: control/switch.php:90 control/switch.php:150 control/test.php:99
 #: control/virtual.php:65 control/virtual.php:105 control/virtual.php:131
 #: control/virtual.php:219 control/virtual.php:242
-#: control/htaccess/index.php:98 control/htaccess/index.php:141
+#: control/htaccess/index.php:113 control/htaccess/index.php:163
 msgid "Control Panel"
 msgstr "Control Panel"
 
@@ -48,7 +48,7 @@ msgstr "Backup/Restore"
 #: control/import.php:35 control/info.php:61 control/populate.php:116
 #: control/purge.php:210 control/scan.php:229 control/setup.php:123
 #: control/switch.php:57 control/test.php:70 control/test.php:76
-#: control/virtual.php:77 control/htaccess/index.php:33
+#: control/virtual.php:77 control/htaccess/index.php:41
 msgid "You are not allowed to perform this operation."
 msgstr "You are not allowed to perform this operation."
 
@@ -347,14 +347,14 @@ msgstr ""
 "server. Please do not close your browser until the end of the configuration."
 
 #: control/configure.php:238 control/configure.php:260 control/index.php:192
-#: control/htaccess/index.php:28 control/htaccess/basic/index.php:20
+#: control/htaccess/index.php:36 control/htaccess/basic/index.php:20
 #: control/htaccess/options/index.php:20 control/htaccess/indexes/index.php:20
 #, php-format
 msgid "%s: %s"
 msgstr "%s: %s"
 
 #: control/configure.php:238 control/index.php:192
-#: control/htaccess/index.php:28 control/htaccess/basic/index.php:20
+#: control/htaccess/index.php:36 control/htaccess/basic/index.php:20
 #: control/htaccess/options/index.php:20 control/htaccess/indexes/index.php:20
 msgid "Configure"
 msgstr "Configure"
@@ -363,7 +363,7 @@ msgstr "Configure"
 msgid "System parameters"
 msgstr "System parameters"
 
-#: control/configure.php:252 control/info.php:119 control/htaccess/index.php:38
+#: control/configure.php:252 control/info.php:119 control/htaccess/index.php:46
 msgid "You are not allowed to perform this operation in demonstration mode."
 msgstr "You are not allowed to perform this operation in demonstration mode."
 
@@ -858,7 +858,7 @@ msgstr ""
 "<a href=\"configure.php\">configure again</a>."
 
 #: control/configure.php:1006 control/virtual.php:195
-#: control/htaccess/index.php:76
+#: control/htaccess/index.php:91
 #, php-format
 msgid ""
 "ERROR: Impossible to write to the file %s. The configuration has not been "
@@ -868,7 +868,7 @@ msgstr ""
 "saved."
 
 #: control/configure.php:1009 control/switch.php:118 control/virtual.php:198
-#: control/htaccess/index.php:79
+#: control/htaccess/index.php:94
 #, php-format
 msgid ""
 "To actually change the configuration, please copy and paste following lines "
@@ -877,7 +877,7 @@ msgstr ""
 "To actually change the configuration, please copy and paste following lines "
 "by yourself in file %s."
 
-#: control/configure.php:1014 control/htaccess/index.php:84
+#: control/configure.php:1014 control/htaccess/index.php:99
 #, php-format
 msgid "The following configuration has been saved into the file %s."
 msgstr "The following configuration has been saved into the file %s."
@@ -890,7 +890,7 @@ msgstr ""
 "Review provided information and go to the bottom of the page to move forward."
 
 #: control/configure.php:1027 control/scan.php:860
-#: control/htaccess/index.php:87
+#: control/htaccess/index.php:102
 #, php-format
 msgid "%s has been updated"
 msgstr "%s has been updated"
@@ -932,11 +932,11 @@ msgstr "Look for software extensions"
 msgid "Next step"
 msgstr "Next step"
 
-#: control/configure.php:1119 control/htaccess/index.php:96
+#: control/configure.php:1119 control/htaccess/index.php:111
 msgid "Where do you want to go now?"
 msgstr "Where do you want to go now?"
 
-#: control/configure.php:1122 control/htaccess/index.php:99
+#: control/configure.php:1122 control/htaccess/index.php:114
 msgid "Configure again"
 msgstr "Configure again"
 
@@ -944,8 +944,8 @@ msgstr "Configure again"
 msgid "Import XML content"
 msgstr "Import XML content"
 
-#: control/import.php:61 control/scan.php:193 control/htaccess/index.php:46
-#: control/htaccess/index.php:53 control/htaccess/index.php:61
+#: control/import.php:61 control/scan.php:193 control/htaccess/index.php:54
+#: control/htaccess/index.php:61 control/htaccess/index.php:69
 #, php-format
 msgid "Impossible to read %s."
 msgstr "Impossible to read %s."
@@ -1099,7 +1099,7 @@ msgstr "%s - configure database, security and other essential parameters"
 msgid "%s - build a customized configuration file"
 msgstr "%s - build a customized configuration file"
 
-#: control/index.php:241 control/htaccess/index.php:28
+#: control/index.php:241 control/htaccess/index.php:36
 #: control/htaccess/basic/index.php:20 control/htaccess/options/index.php:20
 #: control/htaccess/indexes/index.php:20
 msgid "Apache .htaccess"
@@ -2986,11 +2986,11 @@ msgstr "Commands"
 msgid "Configured virtual hosts"
 msgstr "Configured virtual hosts"
 
-#: control/htaccess/index.php:93
+#: control/htaccess/index.php:108
 msgid "Configuration parameters"
 msgstr "Configuration parameters"
 
-#: control/htaccess/index.php:109
+#: control/htaccess/index.php:124
 msgid ""
 "Click on following links to assess actual capabilities of this server. In "
 "case of error, just come back to this page and move to next test."
@@ -2998,24 +2998,42 @@ msgstr ""
 "Click on following links to assess actual capabilities of this server. In "
 "case of error, just come back to this page and move to next test."
 
-#: control/htaccess/index.php:120 control/htaccess/index.php:125
-#: control/htaccess/index.php:130
+#: control/htaccess/index.php:135 control/htaccess/index.php:140
+#: control/htaccess/index.php:145
 msgid "OK"
 msgstr "OK"
 
-#: control/htaccess/index.php:121
+#: control/htaccess/index.php:136
 msgid "Basic (compression)"
 msgstr "Basic (compression)"
 
-#: control/htaccess/index.php:126
+#: control/htaccess/index.php:141
 msgid "Options (URL rewriting)"
 msgstr "Options (URL rewriting)"
 
-#: control/htaccess/index.php:131
+#: control/htaccess/index.php:146
 msgid "Indexes (expiration cache)"
 msgstr "Indexes (expiration cache)"
 
-#: control/htaccess/index.php:136
+#: control/htaccess/index.php:152
+#, php-format
+msgid ""
+"The rules of this site, read from %s, will be placed at the top of the ."
+"htaccess file."
+msgstr ""
+"The rules of this site, read from %s, will be placed at the top of the ."
+"htaccess file."
+
+#: control/htaccess/index.php:155
+#, php-format
+msgid ""
+"To add rules of this site, put them by FTP in %s: they will be placed at the "
+"top of the .htaccess file, and kept on each build."
+msgstr ""
+"To add rules of this site, put them by FTP in %s: they will be placed at the "
+"top of the .htaccess file, and kept on each build."
+
+#: control/htaccess/index.php:158
 msgid ""
 "Once all links have been tested, click on the build button to actually "
 "update the .htaccess file."
@@ -3023,7 +3041,7 @@ msgstr ""
 "Once all links have been tested, click on the build button to actually "
 "update the .htaccess file."
 
-#: control/htaccess/index.php:140
+#: control/htaccess/index.php:162
 msgid "Build the .htaccess file"
 msgstr "Build the .htaccess file"
 

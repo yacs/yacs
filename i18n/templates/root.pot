@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 08:15+0100\n"
+"POT-Creation-Date: 2026-12-04 12:28+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -228,79 +228,79 @@ msgstr ""
 msgid "Configure again"
 msgstr ""
 
-#: error.php:71
+#: error.php:74
 msgid "You are not authorized to access this page (401)"
 msgstr ""
 
-#: error.php:74 error.php:98
+#: error.php:77 error.php:104
 #, php-format
 msgid "We're sorry. You are not authorized to view %s"
 msgstr ""
 
-#: error.php:78
+#: error.php:81
 #, php-format
 msgid "Unauthorized (401) at %s"
 msgstr ""
 
-#: error.php:95
+#: error.php:101
 msgid "Access to this page is forbidden (403)"
 msgstr ""
 
-#: error.php:102
+#: error.php:108
 #, php-format
 msgid "Forbidden (403) at %s"
 msgstr ""
 
-#: error.php:120
+#: error.php:129
 msgid "Page not found (404)"
 msgstr ""
 
-#: error.php:123
+#: error.php:132
 #, php-format
 msgid "We're sorry. The page you requested doesn't exist on this server %s"
 msgstr ""
 
-#: error.php:126
+#: error.php:135
 msgid "Check the address"
 msgstr ""
 
-#: error.php:126
+#: error.php:135
 msgid "Normally we are not using upper case letters, and no spacing sign."
 msgstr ""
 
-#: error.php:129
+#: error.php:138
 msgid "Update your bookmark"
 msgstr ""
 
-#: error.php:130
+#: error.php:139
 #, php-format
 msgid ""
 "It is likely that we have changed the content of this site without warning "
 "you. Thank you for browsing %s and to refresh your bookmark."
 msgstr ""
 
-#: error.php:130
+#: error.php:139
 msgid "the site front page"
 msgstr ""
 
-#: error.php:133 go.php:151 query.php:182 search.php:96
+#: error.php:142 go.php:151 query.php:182 search.php:96
 msgid "Search"
 msgstr ""
 
-#: error.php:134
+#: error.php:143
 #, php-format
 msgid "Type one or several words in %s."
 msgstr ""
 
-#: error.php:134
+#: error.php:143
 msgid "the searching form"
 msgstr ""
 
-#: error.php:137
+#: error.php:146
 msgid "Browse index pages"
 msgstr ""
 
-#: error.php:138
+#: error.php:147
 #, php-format
 msgid ""
 "Index of %1$s, %2$s, %3$s and %4$s will show you instantaneously the "
@@ -308,23 +308,23 @@ msgid ""
 "efficient way for you to reach the information you are looking after."
 msgstr ""
 
-#: error.php:138
+#: error.php:147
 msgid "pages"
 msgstr ""
 
-#: error.php:138
+#: error.php:147
 msgid "files"
 msgstr ""
 
-#: error.php:138
+#: error.php:147
 msgid "comments"
 msgstr ""
 
-#: error.php:138
+#: error.php:147
 msgid "people"
 msgstr ""
 
-#: error.php:146
+#: error.php:155
 #, php-format
 msgid "Page not found (404) at %s"
 msgstr ""

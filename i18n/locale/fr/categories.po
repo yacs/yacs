@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: YACS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 20:59+0100\n"
-"PO-Revision-Date: 2026-10-26 09:19+0100\n"
+"POT-Creation-Date: 2026-12-04 12:21+0100\n"
+"PO-Revision-Date: 2026-12-04 12:23+0100\n"
 "Last-Translator: Alexis Raimbault <rair@cybermedium.info>\n"
 "Language-Team: Agnès Rambaud, Alexis Raimbault, Bernard Paques\n"
 "Language: fr_FR\n"
@@ -16,11 +16,13 @@ msgstr ""
 
 #: categories/categories.php:426 categories/categories.php:620
 #: categories/categories.php:1058 categories/categories.php:1879
+#: categories/view.php:273
 msgid "weekly"
 msgstr "hebdomadaire"
 
 #: categories/categories.php:427 categories/categories.php:621
 #: categories/categories.php:1059 categories/categories.php:1903
+#: categories/view.php:273
 msgid "monthly"
 msgstr "mensuel"
 
@@ -28,7 +30,7 @@ msgstr "mensuel"
 msgid "-- Root level"
 msgstr "-- Niveau de base"
 
-#: categories/categories.php:630 categories/edit.php:614
+#: categories/categories.php:630 categories/edit.php:616
 msgid "featured"
 msgstr "une"
 
@@ -67,20 +69,20 @@ msgstr ""
 
 #: categories/category.php:153 categories/check.php:34 categories/check.php:45
 #: categories/check.php:102 categories/check.php:158 categories/check.php:268
-#: categories/delete.php:68 categories/edit.php:112 categories/feed.php:88
+#: categories/delete.php:68 categories/edit.php:109 categories/feed.php:88
 #: categories/index.php:61 categories/mail.php:61 categories/print.php:70
 #: categories/select.php:61 categories/subcat_feed.php:88
-#: categories/view.php:184 categories/view.php:760
+#: categories/view.php:184 categories/view.php:767
 msgid "Categories"
 msgstr "Catégories"
 
-#: categories/check.php:37 categories/cloud.php:23 categories/index.php:138
+#: categories/check.php:37 categories/cloud.php:23 categories/index.php:142
 msgid "Maintenance"
 msgstr "Maintenance"
 
 #: categories/check.php:42 categories/delete.php:83 categories/describe.php:111
-#: categories/edit.php:131 categories/edit.php:151 categories/feed.php:108
-#: categories/index.php:69 categories/mail.php:69 categories/mail.php:89
+#: categories/edit.php:133 categories/edit.php:153 categories/feed.php:108
+#: categories/index.php:73 categories/mail.php:69 categories/mail.php:89
 #: categories/print.php:79 categories/print.php:94 categories/select.php:72
 #: categories/select.php:88 categories/set_as_thumbnail.php:61
 #: categories/set_as_thumbnail.php:76 categories/set_keyword.php:47
@@ -180,8 +182,8 @@ msgstr "Commencer"
 msgid "The cloud of tags"
 msgstr "Le nuage d'étiquettes"
 
-#: categories/cloud.php:22 categories/edit.php:122 categories/index.php:136
-#: categories/view.php:747 categories/view.php:851
+#: categories/cloud.php:22 categories/edit.php:119 categories/index.php:140
+#: categories/view.php:754 categories/view.php:858
 msgid "Add a category"
 msgstr "Ajouter une catégorie"
 
@@ -191,23 +193,23 @@ msgstr "Ajouter une catégorie"
 msgid "No item has been found."
 msgstr "Aucun élément n'a été trouvé."
 
-#: categories/cloud.php:51 categories/index.php:147
+#: categories/cloud.php:51 categories/index.php:151
 msgid "Site map"
 msgstr "Carte du site"
 
-#: categories/cloud.php:52 categories/index.php:148
+#: categories/cloud.php:52 categories/index.php:152
 msgid "Search"
 msgstr "Recherche"
 
-#: categories/cloud.php:53 categories/index.php:149
+#: categories/cloud.php:53 categories/index.php:153
 msgid "Help index"
 msgstr "Index de l'aide"
 
-#: categories/cloud.php:54 categories/index.php:150
+#: categories/cloud.php:54 categories/index.php:154
 msgid "Contact"
 msgstr "Contact"
 
-#: categories/cloud.php:55 categories/index.php:151 categories/print.php:164
+#: categories/cloud.php:55 categories/index.php:155 categories/print.php:164
 msgid "See also"
 msgstr "Voir aussi"
 
@@ -241,7 +243,7 @@ msgstr "L'action n'a pas été confirmée."
 msgid "Yes, I want to delete this category"
 msgstr "Oui, je veux supprimer cette catégorie"
 
-#: categories/delete.php:124 categories/edit.php:769 categories/mail.php:196
+#: categories/delete.php:124 categories/edit.php:777 categories/mail.php:196
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -250,7 +252,7 @@ msgstr "Annuler"
 msgid "edited by %s %s"
 msgstr "modifié par %s %s"
 
-#: categories/delete.php:156 categories/view.php:342
+#: categories/delete.php:156 categories/view.php:349
 msgid "hits"
 msgstr "lectures"
 
@@ -263,109 +265,109 @@ msgstr "Les éléments suivants vont aussi être supprimés."
 msgid "path"
 msgstr "chemin"
 
-#: categories/edit.php:120
+#: categories/edit.php:117
 #, php-format
 msgid "Edit: %s"
 msgstr "Modifier : %s"
 
-#: categories/edit.php:278
+#: categories/edit.php:280
 msgid "Thank you for your contribution"
 msgstr "Merci de votre contribution"
 
-#: categories/edit.php:280
+#: categories/edit.php:282
 msgid "Please review the new page carefully and fix possible errors rapidly."
 msgstr ""
 "Merci de contrôler soigneusement la page qui suit, et de corriger les "
 "erreurs s'il y a lieu."
 
-#: categories/edit.php:286
+#: categories/edit.php:288
 msgid "What do you want to do now?"
 msgstr "Que voulez-vous faire à présent ?"
 
-#: categories/edit.php:288 categories/mail.php:126
+#: categories/edit.php:290 categories/mail.php:126
 msgid "View the category"
 msgstr "Voir la catégorie"
 
-#: categories/edit.php:290 categories/edit.php:447 categories/edit.php:488
-#: categories/edit.php:593 categories/view.php:856
+#: categories/edit.php:292 categories/edit.php:449 categories/edit.php:490
+#: categories/edit.php:595 categories/view.php:863
 msgid "Add an image"
 msgstr "Ajouter une image"
 
-#: categories/edit.php:292 categories/view.php:689 categories/view.php:868
+#: categories/edit.php:294 categories/view.php:696 categories/view.php:875
 msgid "Add a link"
 msgstr "Ajouter un lien"
 
-#: categories/edit.php:323
+#: categories/edit.php:325
 msgid "Title"
 msgstr "Titre"
 
-#: categories/edit.php:325 categories/edit.php:800 categories/mail.php:213
+#: categories/edit.php:327 categories/edit.php:808 categories/mail.php:213
 msgid "Please provide a meaningful title."
 msgstr "Merci d'indiquer un titre significatif."
 
-#: categories/edit.php:329
+#: categories/edit.php:331
 msgid "Keyword"
 msgstr "Mot-clé"
 
-#: categories/edit.php:331
+#: categories/edit.php:333
 msgid "To relate this category to some search pattern"
 msgstr "Pour associer un motif de recherche à cette catégorie"
 
-#: categories/edit.php:335
+#: categories/edit.php:337
 msgid "Introduction"
 msgstr "Introduction"
 
-#: categories/edit.php:337
+#: categories/edit.php:339
 msgid "Appears in list of categories near the title"
 msgstr "Apparait dans les listes de catégories près du titre"
 
-#: categories/edit.php:352
+#: categories/edit.php:354
 msgid "Description"
 msgstr "Description"
 
-#: categories/edit.php:361
+#: categories/edit.php:363
 msgid "Layout"
 msgstr "Mise en page"
 
-#: categories/edit.php:370 categories/view.php:461
+#: categories/edit.php:372 categories/view.php:468
 msgid "Sections"
 msgstr "Sections"
 
-#: categories/edit.php:381
+#: categories/edit.php:383
 msgid "Articles"
 msgstr "Articles"
 
-#: categories/edit.php:392 categories/view.php:813
+#: categories/edit.php:394 categories/view.php:820
 msgid "Persons"
 msgstr "Personnes"
 
-#: categories/edit.php:399
+#: categories/edit.php:401
 #, php-format
 msgid "List up to %s sub-categories with the following layout&nbsp;:"
 msgstr "Lister jusqu'à %s sous-catégories avec la mise en page suivante :"
 
-#: categories/edit.php:408
+#: categories/edit.php:410
 msgid "Category overlay"
 msgstr "Overlay de catégorie"
 
-#: categories/edit.php:410
+#: categories/edit.php:412
 #, php-format
 msgid "Script used to %s this category"
 msgstr "Script utilisé comme %s dans cette catégorie"
 
-#: categories/edit.php:410
+#: categories/edit.php:412
 msgid "overlay"
 msgstr "overlay"
 
-#: categories/edit.php:426
+#: categories/edit.php:428
 msgid "Sub-categories"
 msgstr "Sous-catégories"
 
-#: categories/edit.php:430
+#: categories/edit.php:432
 msgid "Trailer"
 msgstr "Bas de page"
 
-#: categories/edit.php:432
+#: categories/edit.php:434
 msgid ""
 "Text to be appended at the bottom of the page, after all other elements "
 "attached to this page."
@@ -373,23 +375,23 @@ msgstr ""
 "Texte à ajouter en bas de page, après tous les éléments attachés à cette "
 "page."
 
-#: categories/edit.php:437
+#: categories/edit.php:439
 msgid "Image"
 msgstr "Image"
 
-#: categories/edit.php:444 categories/edit.php:590
+#: categories/edit.php:446 categories/edit.php:592
 msgid "Change"
 msgstr "Changer"
 
-#: categories/edit.php:446
+#: categories/edit.php:448
 msgid "Image to be displayed in the panel aside the page."
 msgstr "Image à afficher dans un panneau sur le côté de la page."
 
-#: categories/edit.php:460
+#: categories/edit.php:462
 msgid "Extra"
 msgstr "Extra"
 
-#: categories/edit.php:462
+#: categories/edit.php:464
 msgid ""
 "Text to be inserted in the panel aside the page. Use [box."
 "extra=title]content[/box] or plain HTML."
@@ -397,68 +399,68 @@ msgstr ""
 "Texte inséré dans le panneau extra, sur le côté de la page. Utiliser [box."
 "extra=titre]contenu[/box] ou des balises HTML."
 
-#: categories/edit.php:466
+#: categories/edit.php:468
 msgid "More content"
 msgstr "Contenu additionnel"
 
-#: categories/edit.php:471
+#: categories/edit.php:473
 msgid "Index page"
 msgstr "Page d'index"
 
-#: categories/edit.php:480
+#: categories/edit.php:482
 msgid "Submit the new item, and you will be able to add resources afterwards."
 msgstr ""
 "Créez le nouvel élément, et vous pourrez ajouter des ressources par la suite."
 
-#: categories/edit.php:494 categories/view.php:544
+#: categories/edit.php:496 categories/view.php:551
 msgid "Images"
 msgstr "Images"
 
-#: categories/edit.php:499 categories/view.php:862
+#: categories/edit.php:501 categories/view.php:869
 msgid "Add a file"
 msgstr "Ajouter un fichier"
 
-#: categories/edit.php:505 categories/print.php:147 categories/view.php:603
+#: categories/edit.php:507 categories/print.php:147 categories/view.php:610
 msgid "Files"
 msgstr "Fichiers"
 
-#: categories/edit.php:511
+#: categories/edit.php:513
 msgid "Resources"
 msgstr "Ressources"
 
-#: categories/edit.php:519
+#: categories/edit.php:521
 msgid "Access"
 msgstr "Accès"
 
-#: categories/edit.php:535
+#: categories/edit.php:537
 msgid "Rank"
 msgstr "Rang"
 
-#: categories/edit.php:537
+#: categories/edit.php:539
 msgid "Regular categories are ranked at 10000."
 msgstr "Les catégories standards ont un rang égal à 10000."
 
-#: categories/edit.php:541
+#: categories/edit.php:543
 msgid "Expiry date"
 msgstr "Date d'expiration"
 
-#: categories/edit.php:549
+#: categories/edit.php:551
 msgid "Remove content on dead-line - automatically"
 msgstr "Masquer le contenu à échéance, automatiquement"
 
-#: categories/edit.php:572
+#: categories/edit.php:574
 msgid "Parent category"
 msgstr "Catégorie parente"
 
-#: categories/edit.php:575
+#: categories/edit.php:577
 msgid "Please carefully select a parent category."
 msgstr "Choisissez une catégorie parente."
 
-#: categories/edit.php:582
+#: categories/edit.php:584
 msgid "Thumbnail"
 msgstr "Vignette"
 
-#: categories/edit.php:592
+#: categories/edit.php:594
 msgid ""
 "Upload a small image to illustrate this page when it is listed into parent "
 "page."
@@ -466,174 +468,178 @@ msgstr ""
 "Téléverser une petite image pour illustrer cette page au niveau de son "
 "parent."
 
-#: categories/edit.php:608
+#: categories/edit.php:610
 #, php-format
 msgid "Contribution to \"%s\""
 msgstr "Contribution à \"%s\""
 
-#: categories/edit.php:610
+#: categories/edit.php:612
 msgid "Appearance at the category tree"
 msgstr "Apparence dans l'arbre des catégories"
 
-#: categories/edit.php:615
+#: categories/edit.php:617
 msgid "YACS can list most recent items"
 msgstr "YACS peut lister les éléments les plus récents"
 
-#: categories/edit.php:619
+#: categories/edit.php:621
 msgid "at all pages, among other navigation boxes"
 msgstr "sur toutes les pages, parmi les boîtes de navigation"
 
-#: categories/edit.php:623
+#: categories/edit.php:625
 msgid "at site map"
 msgstr "sur la carte du site"
 
-#: categories/edit.php:627
+#: categories/edit.php:629
 msgid "at articles index"
 msgstr "sur l'index des articles"
 
-#: categories/edit.php:631
+#: categories/edit.php:633
 msgid "at files index"
 msgstr "sur l'index des fichiers"
 
-#: categories/edit.php:635
+#: categories/edit.php:637
 msgid "at links index"
 msgstr "sur l'index des liens"
 
-#: categories/edit.php:639
+#: categories/edit.php:641
 msgid "at users index"
 msgstr "sur l'index des utilisateurs"
 
-#: categories/edit.php:643
+#: categories/edit.php:645
 msgid "No, thank you to not handle excerpts for this category"
 msgstr "Non, merci de ne pas gérer d'extraits pour cette catégorie"
 
-#: categories/edit.php:646
+#: categories/edit.php:648
 msgid "Excerpts"
 msgstr "Extraits"
 
-#: categories/edit.php:650
+#: categories/edit.php:653
 msgid "Background color"
 msgstr "Couleur d'arrière-plan"
 
-#: categories/edit.php:652
+#: categories/edit.php:656
+msgid "Highlight with this color"
+msgstr "Surligner avec cette couleur"
+
+#: categories/edit.php:660
 msgid "To highlight this category in lists"
 msgstr "Pour surligner cette catégorie dans les listes"
 
-#: categories/edit.php:656
+#: categories/edit.php:664
 msgid "Nick name"
 msgstr "Surnom"
 
-#: categories/edit.php:658
+#: categories/edit.php:666
 msgid "To designate a category by name"
 msgstr "Pour désigner une catégorie par son nom"
 
-#: categories/edit.php:662
+#: categories/edit.php:670
 msgid "Rendering"
 msgstr "Rendu"
 
-#: categories/edit.php:666
+#: categories/edit.php:674
 msgid "Sort pages by title"
 msgstr "Trier les pages par titre"
 
-#: categories/edit.php:667
+#: categories/edit.php:675
 msgid "Sort pages by rating sum"
 msgstr "Trier les pages par note"
 
-#: categories/edit.php:668
+#: categories/edit.php:676
 msgid "Sort files by title (and not by date)"
 msgstr "Trier les fichiers par titre (et non par date)"
 
-#: categories/edit.php:669
+#: categories/edit.php:677
 msgid "Links can be added to the index page"
 msgstr "Des liens peuvent être ajoutés à la page d'index"
 
-#: categories/edit.php:670
+#: categories/edit.php:678
 msgid "Sort links by title (and not by date)"
 msgstr "Trier les liens par titre (et non par date)"
 
-#: categories/edit.php:671
+#: categories/edit.php:679
 msgid "The index page itself is a thread"
 msgstr "La page d'index elle-même est une discussion"
 
-#: categories/edit.php:672
+#: categories/edit.php:680
 msgid "Apply a specific theme (in skins/foo_bar)"
 msgstr "Appliquer un thème spécifique (dans skins/foo_bar)"
 
-#: categories/edit.php:673
+#: categories/edit.php:681
 msgid "To load template_foo_bar.php instead of the regular template"
 msgstr "Pour charger template_foo_bar.php à la place du modèle normal"
 
-#: categories/edit.php:674
+#: categories/edit.php:682
 msgid "You may combine several keywords:"
 msgstr "Vous pouvez combiner plusieurs mots-clés :"
 
-#: categories/edit.php:690
+#: categories/edit.php:698
 msgid "Behaviors"
 msgstr "Comportements (behaviors)"
 
-#: categories/edit.php:692
+#: categories/edit.php:700
 #, php-format
 msgid "One %s per line"
 msgstr "Un %s par ligne"
 
-#: categories/edit.php:692
+#: categories/edit.php:700
 msgid "behavior"
 msgstr "comportement"
 
-#: categories/edit.php:704
+#: categories/edit.php:712
 msgid "Change the overlay"
 msgstr "Changer d'overlay"
 
-#: categories/edit.php:707 categories/edit.php:711
+#: categories/edit.php:715 categories/edit.php:719
 msgid "none"
 msgstr "aucun"
 
-#: categories/edit.php:708
+#: categories/edit.php:716
 msgid "If you change the overlay you may loose some data."
 msgstr "Vous pouvez perdre des informations si vous changez l'overlay."
 
-#: categories/edit.php:710
+#: categories/edit.php:718
 msgid "No overlay has been selected yet."
 msgstr "Aucun overlay n'a été sélectionné."
 
-#: categories/edit.php:748
+#: categories/edit.php:756
 msgid "More options"
 msgstr "Plus d'options"
 
-#: categories/edit.php:753
+#: categories/edit.php:761
 msgid "Options"
 msgstr "Options"
 
-#: categories/edit.php:765
+#: categories/edit.php:773
 msgid "Submit"
 msgstr "Enregistrer"
 
-#: categories/edit.php:765 categories/mail.php:192
+#: categories/edit.php:773 categories/mail.php:192
 msgid "Press [s] to submit data"
 msgstr "Appuyer sur [s] pour envoyer les informations"
 
-#: categories/edit.php:781
+#: categories/edit.php:789
 msgid "Do not change modification date."
 msgstr "Ne pas changer la date de modification."
 
-#: categories/edit.php:820
+#: categories/edit.php:828
 #, php-format
 msgid "%s and %s are available to enhance text rendering."
 msgstr "Utilisez %s et %s pour embellir le texte."
 
-#: categories/edit.php:820
+#: categories/edit.php:828
 msgid "YACS codes"
 msgstr "Codes YACS"
 
-#: categories/edit.php:820
+#: categories/edit.php:828
 msgid "smileys"
 msgstr "emoticons"
 
-#: categories/edit.php:823
+#: categories/edit.php:831
 msgid "Mandatory fields are marked with a *"
 msgstr "* signale les champs obligatoires"
 
-#: categories/edit.php:829
+#: categories/edit.php:837
 msgid "Help"
 msgstr "Aide"
 
@@ -641,27 +647,32 @@ msgstr "Aide"
 msgid "RSS feed"
 msgstr "Fil RSS"
 
-#: categories/index.php:83
+#: categories/index.php:65
+#, php-format
+msgid "All categories of %s"
+msgstr "Toutes les catégories de %s"
+
+#: categories/index.php:87
 msgid "No category has been created yet."
 msgstr "Aucune catégorie n'a été créée à ce jour."
 
-#: categories/index.php:92
+#: categories/index.php:96
 msgid "categories"
 msgstr "catégories"
 
-#: categories/index.php:123
+#: categories/index.php:127
 msgid "Special categories"
 msgstr "Catégories spéciales"
 
-#: categories/index.php:137
+#: categories/index.php:141
 msgid "Content Assistant"
 msgstr "Assistant de contenu"
 
-#: categories/index.php:146
+#: categories/index.php:150
 msgid "Cloud of tags"
 msgstr "Nuage d'étiquettes"
 
-#: categories/index.php:156
+#: categories/index.php:160
 msgid "Popular"
 msgstr "Hit-Parade"
 
@@ -674,7 +685,7 @@ msgstr[0] "%d catégorie"
 msgstr[1] "%d catégories"
 
 #: categories/layout_categories_as_search.php:75
-#: categories/layout_categories.php:74 categories/view.php:439
+#: categories/layout_categories.php:74 categories/view.php:446
 #, php-format
 msgid "%d section"
 msgid_plural "%d sections"
@@ -682,7 +693,7 @@ msgstr[0] "%d section"
 msgstr[1] "%d sections"
 
 #: categories/layout_categories_as_search.php:79
-#: categories/layout_categories.php:78 categories/view.php:488
+#: categories/layout_categories.php:78 categories/view.php:495
 #, php-format
 msgid "%d page"
 msgid_plural "%d pages"
@@ -690,7 +701,7 @@ msgstr[0] "%d page"
 msgstr[1] "%d pages"
 
 #: categories/layout_categories_as_search.php:83
-#: categories/layout_categories.php:82 categories/view.php:566
+#: categories/layout_categories.php:82 categories/view.php:573
 #, php-format
 msgid "%d file"
 msgid_plural "%d files"
@@ -698,7 +709,7 @@ msgstr[0] "%d fichier"
 msgstr[1] "%d fichiers"
 
 #: categories/layout_categories_as_search.php:87
-#: categories/layout_categories.php:86 categories/view.php:668
+#: categories/layout_categories.php:86 categories/view.php:675
 #, php-format
 msgid "%d link"
 msgid_plural "%d links"
@@ -706,7 +717,7 @@ msgstr[0] "%d lien"
 msgstr[1] "%d liens"
 
 #: categories/layout_categories_as_search.php:91
-#: categories/layout_categories.php:90 categories/view.php:623
+#: categories/layout_categories.php:90 categories/view.php:630
 #, php-format
 msgid "%d comment"
 msgid_plural "%d comments"
@@ -714,7 +725,7 @@ msgstr[0] "%d commentaire"
 msgstr[1] "%d commentaires"
 
 #: categories/layout_categories_as_search.php:95
-#: categories/layout_categories.php:94 categories/view.php:791
+#: categories/layout_categories.php:94 categories/view.php:798
 #, php-format
 msgid "%d user"
 msgid_plural "%d users"
@@ -726,7 +737,7 @@ msgstr[1] "%d utilisateurs"
 msgid "in %s"
 msgstr "dans %s"
 
-#: categories/mail.php:64 categories/view.php:786
+#: categories/mail.php:64 categories/view.php:793
 msgid "Notify members"
 msgstr "Notifier les membres"
 
@@ -784,7 +795,7 @@ msgstr "Le corps du message ne peut pas être vide"
 msgid "Related categories"
 msgstr "Catégories associées"
 
-#: categories/print.php:130 categories/view.php:515
+#: categories/print.php:130 categories/view.php:522
 msgid "Pages"
 msgstr "Pages"
 
@@ -845,120 +856,120 @@ msgstr "Aucun mot-clé à chercher."
 msgid "Impossible to update the item."
 msgstr "Mise à jour impossible."
 
-#: categories/view.php:295
+#: categories/view.php:302
 msgid "Community - Access is granted to any identified surfer"
 msgstr "Communauté - Accès autorisé à toute personne identifiée"
 
-#: categories/view.php:299
+#: categories/view.php:306
 msgid "Private - Access is restricted to selected persons"
 msgstr "Privé - Accès limité à quelques personnes"
 
-#: categories/view.php:303
+#: categories/view.php:310
 msgid "Is displayed on all pages, among other navigation boxes"
 msgstr "Est affichée sur toutes les pages, parmi les boîtes de navigation"
 
-#: categories/view.php:307
+#: categories/view.php:314
 #, php-format
 msgid "Category has expired %s"
 msgstr "La catégorie a expirée %s"
 
-#: categories/view.php:321
+#: categories/view.php:328
 #, php-format
 msgid "posted by %s %s"
 msgstr "posté par %s %s"
 
-#: categories/view.php:334
+#: categories/view.php:341
 msgid "edited"
 msgstr "modifié"
 
-#: categories/view.php:336
+#: categories/view.php:343
 #, php-format
 msgid "%s by %s %s"
 msgstr "%s par %s %s"
 
-#: categories/view.php:356
+#: categories/view.php:363
 #, php-format
 msgid "Code to reference this page: %s"
 msgstr "Code pour référencer cette page : %s"
 
-#: categories/view.php:360
+#: categories/view.php:367
 #, php-format
 msgid "Name: %s"
 msgstr "Nom : %s"
 
-#: categories/view.php:526
+#: categories/view.php:533
 #, php-format
 msgid "%d image"
 msgid_plural "%d images"
 msgstr[0] "%d image"
 msgstr[1] "%d images"
 
-#: categories/view.php:643 categories/view.php:873
+#: categories/view.php:650 categories/view.php:880
 msgid "Post a comment"
 msgstr "Ajouter un commentaire"
 
-#: categories/view.php:652
+#: categories/view.php:659
 msgid "Comments"
 msgstr "Commentaires"
 
-#: categories/view.php:698
+#: categories/view.php:705
 msgid "Links"
 msgstr "Liens"
 
-#: categories/view.php:856 categories/view.php:857
+#: categories/view.php:863 categories/view.php:864
 msgid "You can upload a camera shot, a drawing, or another image file."
 msgstr "Vous pouvez télécharger une photo, un dessin ou une image."
 
-#: categories/view.php:862 categories/view.php:863
+#: categories/view.php:869 categories/view.php:870
 msgid "Attach related files."
 msgstr "Attacher les fichiers en rapport avec cette page."
 
-#: categories/view.php:868
+#: categories/view.php:875
 msgid "Contribute to the web and link to relevant pages."
 msgstr ""
 "Participez à l'extension du web et indiquez les autres pages pertinentes."
 
-#: categories/view.php:873
+#: categories/view.php:880
 msgid "Express yourself, and say what you think."
 msgstr "Exprimez-vous, et dites ce que vous en pensez."
 
-#: categories/view.php:878
+#: categories/view.php:885
 msgid "Edit this category"
 msgstr "Modifier cette catégorie"
 
-#: categories/view.php:878 categories/view.php:879
+#: categories/view.php:885 categories/view.php:886
 msgid "Press [e] to edit"
 msgstr "Appuyer sur [e] pour modifier"
 
-#: categories/view.php:882
+#: categories/view.php:889
 msgid "Delete this category"
 msgstr "Supprimer cette catégorie"
 
-#: categories/view.php:886
+#: categories/view.php:893
 msgid "Manage members"
 msgstr "Gérer les membres"
 
-#: categories/view.php:903
+#: categories/view.php:910
 msgid "Print this page"
 msgstr "Imprimer cette page"
 
-#: categories/view.php:903
+#: categories/view.php:910
 msgid "Get a paper copy of this page."
 msgstr "Obtenir une copie papier de cette page."
 
-#: categories/view.php:908
+#: categories/view.php:915
 msgid "Share"
 msgstr "Partager"
 
-#: categories/view.php:913
+#: categories/view.php:920
 msgid "Recent pages"
 msgstr "Pages récentes"
 
-#: categories/view.php:919
+#: categories/view.php:926
 msgid "Monitor"
 msgstr "Surveiller"
 
-#: categories/view.php:926
+#: categories/view.php:933
 #, php-format
 msgid ""
 "Maybe some new pages or additional material can be found by submitting the "
@@ -967,32 +978,32 @@ msgstr ""
 "Vous pourriez peut-être lister d'autres pages ou d'autres éléments en "
 "soumettant le mot-clé qui suit à notre moteur de recherche. Qui sait ? %s"
 
-#: categories/view.php:927
+#: categories/view.php:934
 msgid "Internal search"
 msgstr "Recherche interne"
 
-#: categories/view.php:930
+#: categories/view.php:937
 #, php-format
 msgid "Search for %s at:"
 msgstr "Chercher %s sur :"
 
-#: categories/view.php:937
+#: categories/view.php:944
 msgid "Google"
 msgstr "Google"
 
-#: categories/view.php:941
+#: categories/view.php:948
 msgid "Yahoo!"
 msgstr "Yahoo!"
 
-#: categories/view.php:945
+#: categories/view.php:952
 msgid "Ask Jeeves"
 msgstr "Ask Jeeves"
 
-#: categories/view.php:949
+#: categories/view.php:956
 msgid "Technorati"
 msgstr "Technorati"
 
-#: categories/view.php:952
+#: categories/view.php:959
 msgid "External search"
 msgstr "Recherche externe"
 

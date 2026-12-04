@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: YACS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 20:59+0100\n"
+"POT-Creation-Date: 2026-12-04 12:21+0100\n"
 "PO-Revision-Date: 2026-11-24 07:35+0100\n"
 "Last-Translator: Alexis Raimbault <rair@cybermedium.info>\n"
 "Language-Team: Bernard Paques\n"
@@ -242,51 +242,51 @@ msgstr "Where do you want to go now?"
 msgid "Configure again"
 msgstr "Configure again"
 
-#: error.php:71
+#: error.php:74
 msgid "You are not authorized to access this page (401)"
 msgstr "You are not authorized to access this page (401)"
 
-#: error.php:74 error.php:98
+#: error.php:77 error.php:104
 #, php-format
 msgid "We're sorry. You are not authorized to view %s"
 msgstr "We're sorry. You are not authorized to view %s"
 
-#: error.php:78
+#: error.php:81
 #, php-format
 msgid "Unauthorized (401) at %s"
 msgstr "Unauthorized (401) at %s"
 
-#: error.php:95
+#: error.php:101
 msgid "Access to this page is forbidden (403)"
 msgstr "Access to this page is forbidden (403)"
 
-#: error.php:102
+#: error.php:108
 #, php-format
 msgid "Forbidden (403) at %s"
 msgstr "Forbidden (403) at %s"
 
-#: error.php:120
+#: error.php:129
 msgid "Page not found (404)"
 msgstr "Page not found (404)"
 
-#: error.php:123
+#: error.php:132
 #, php-format
 msgid "We're sorry. The page you requested doesn't exist on this server %s"
 msgstr "We're sorry. The page you requested doesn't exist on this server %s"
 
-#: error.php:126
+#: error.php:135
 msgid "Check the address"
 msgstr "Check the address"
 
-#: error.php:126
+#: error.php:135
 msgid "Normally we are not using upper case letters, and no spacing sign."
 msgstr "Normally we are not using upper case letters, and no spacing sign."
 
-#: error.php:129
+#: error.php:138
 msgid "Update your bookmark"
 msgstr "Update your bookmark"
 
-#: error.php:130
+#: error.php:139
 #, php-format
 msgid ""
 "It is likely that we have changed the content of this site without warning "
@@ -295,28 +295,28 @@ msgstr ""
 "It is likely that we have changed the content of this site without warning "
 "you. Thank you for browsing %s and to refresh your bookmark."
 
-#: error.php:130
+#: error.php:139
 msgid "the site front page"
 msgstr "the site front page"
 
-#: error.php:133 go.php:151 query.php:182 search.php:96
+#: error.php:142 go.php:151 query.php:182 search.php:96
 msgid "Search"
 msgstr "Search"
 
-#: error.php:134
+#: error.php:143
 #, php-format
 msgid "Type one or several words in %s."
 msgstr "Type one or several words in %s."
 
-#: error.php:134
+#: error.php:143
 msgid "the searching form"
 msgstr "the searching form"
 
-#: error.php:137
+#: error.php:146
 msgid "Browse index pages"
 msgstr "Browse index pages"
 
-#: error.php:138
+#: error.php:147
 #, php-format
 msgid ""
 "Index of %1$s, %2$s, %3$s and %4$s will show you instantaneously the "
@@ -327,23 +327,23 @@ msgstr ""
 "freshest pages and the most read pages on this site. This can be an "
 "efficient way for you to reach the information you are looking after."
 
-#: error.php:138
+#: error.php:147
 msgid "pages"
 msgstr "pages"
 
-#: error.php:138
+#: error.php:147
 msgid "files"
 msgstr "files"
 
-#: error.php:138
+#: error.php:147
 msgid "comments"
 msgstr "comments"
 
-#: error.php:138
+#: error.php:147
 msgid "people"
 msgstr "people"
 
-#: error.php:146
+#: error.php:155
 #, php-format
 msgid "Page not found (404) at %s"
 msgstr "Page not found (404) at %s"
@@ -2308,9 +2308,9 @@ msgstr ""
 
 #~ msgid ""
 #~ "<hr><p>If you have any questions or comments about our privacy policy, or "
-#~ "would like more information about a particular category, please <a "
-#~ "href=\"about.php\">get in touch</a> with us.</p>"
+#~ "would like more information about a particular category, please <a href="
+#~ "\"about.php\">get in touch</a> with us.</p>"
 #~ msgstr ""
 #~ "<hr><p>If you have any questions or comments about our privacy policy, or "
-#~ "would like more information about a particular category, please <a "
-#~ "href=\"about.php\">get in touch</a> with us.</p>"
+#~ "would like more information about a particular category, please <a href="
+#~ "\"about.php\">get in touch</a> with us.</p>"
