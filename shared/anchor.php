@@ -701,7 +701,9 @@ abstract class Anchor {
         /**
          * Get the image used to share this page, if any
          *
-         * The page's own image comes first: its icon, else its newest image. Failing that, the
+         * The page's own image comes first: its icon, else its newest image. If the icon is a
+         * thumbnail, the original image is used instead, since social networks need at least
+         * 600 pixels to show a large card. Failing that, the
          * skin may provide a default one -- og-default.jpg or og-default.png, else the usual
          * logo.png or logo.jpg at the root of the skin directory.
          *
@@ -739,8 +741,17 @@ abstract class Anchor {
 
             // local image -- the path may come with or without the leading url_to_root
             $path = Safe::cut_root($path);
+
+            // use the original image instead of its thumbnail, except if it is too heavy for social networks (5 MB)
+            if(strpos($path, '/thumbs/') !== FALSE) {
+                $original = str_replace('/thumbs/', '/', $path);
+                $bytes = (int)Safe::filesize(rawurldecode($original));
+                if($bytes && ($bytes <= 5 * 1024 * 1024))
+                    $path = $original;
+            }
+
             $width = $height = NULL;
-            if($size = Safe::GetImageSize($path))
+            if($size = Safe::GetImageSize(rawurldecode($path)))
                 list($width, $height) = $size;
 
             return array($context['url_to_master'].$context['url_to_root'].$path, $width, $height, $own);
