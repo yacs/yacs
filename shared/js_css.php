@@ -257,7 +257,8 @@ Class Js_Css {
      * production mode
      *
      * Style sheets are the main sheet of the active skin, and the
-     * scss and css files of layouts and overlays.
+     * scss and css files of layouts and overlays, and scss files of
+     * included modules.
      *
      * @see tools/build_css.php
      *
@@ -311,7 +312,9 @@ Class Js_Css {
      * Keys are paths to sources, and values paths to built files.
      * The main sheet of the skin has the key 'skin'.
      * Other scss files of the skin are listed only if they have been built
-     * once, because most of them are partials of the main sheet.
+     * once, because most of them are partials of the main sheet. The same rule
+     * applies to scss files of included modules, else libraries such as knacss
+     * would be built for nothing.
      * Css files that are already minified (*.min.css) are skipped.
      *
      * @return array source => output
@@ -355,6 +358,15 @@ Class Js_Css {
                     if(($ext == 'css') || file_exists($output))
                         $styles[$file] = $output;
                 }
+            }
+        }
+
+        // scss files of included modules, if they have been built once
+        if($files = Safe::glob($context['path_to_root'].'included/*/*.scss')) {
+            foreach($files as $file) {
+                $output = $context['path_to_root'].'temporary/'.pathinfo($file, PATHINFO_FILENAME).'.min.css';
+                if(file_exists($output) && !in_array($output, $styles))
+                    $styles[$file] = $output;
             }
         }
 
