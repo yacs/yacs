@@ -857,6 +857,7 @@ if(!file_exists('../parameters/control.include.php')) {
 
 			// more information to associates
 			if(Surfer::is_associate()) {
+				array_unshift($commands, sprintf(i18n::s('%s - search engines, content and server checks'), '<a href="health.php">'.i18n::s('Health of the site').'</a>'));
 				$commands[] = sprintf(i18n::s('%s - phpinfo() and more'), '<a href="info.php">'.i18n::s('Run-time information').'</a>');
 				$commands[] = sprintf(i18n::s('%s - operation summary'), '<a href="../agents/">'.i18n::s('Background processing').'</a>');
 			}
