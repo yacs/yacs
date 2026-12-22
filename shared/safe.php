@@ -1057,7 +1057,13 @@ class Safe {
 		return in_array(strtolower($items['host']), get_server_hosts(), TRUE);
 	}
 
-	public static function redirect($reference) {
+	/**
+	 * redirect to another page, and stop the script
+	 *
+	 * @param string the target web address
+	 * @param int HTTP status, for example 301 for a permanent redirection -- by default 302, or the status already set by the caller
+	 */
+	public static function redirect($reference, $status=NULL) {
 		global $render_overlaid;
                 
                 // stay overlaid if it was asked 
@@ -1073,7 +1079,10 @@ class Safe {
                 }
 
 		// the actual redirection directive
-		Safe::header('Location: '.$reference);
+		if($status)
+			Safe::header('Location: '.$reference, TRUE, $status);
+		else
+			Safe::header('Location: '.$reference);
 
 		// a message for human beings
 		if(!is_callable(array('i18n', 's')))
