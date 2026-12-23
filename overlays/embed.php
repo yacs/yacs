@@ -475,11 +475,11 @@ class Embed extends Overlay {
 				if($this->attributes['embed_href'] && ($fields = $this->oembed($this->attributes['embed_href']))) {
 
 					// we do want a photo, right?
-					if(preg_match('/\.(gif|jpg|jpeg|png)$/i', $this->attributes['embed_href']))
+					if(preg_match('/\.(gif|jpg|jpeg|png|webp)$/i', $this->attributes['embed_href']))
 						$fields['type'] = 'photo';
 
 					// because deviant-art returns non-standard type 'file' ???
-					if(isset($fields['url']) && preg_match('/\.(gif|jpg|jpeg|png)$/i', $fields['url']))
+					if(isset($fields['url']) && preg_match('/\.(gif|jpg|jpeg|png|webp)$/i', $fields['url']))
 						$fields['type'] = 'photo';
 
 					// save meta data in the overlay itself

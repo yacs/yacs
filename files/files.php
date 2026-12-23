@@ -737,7 +737,7 @@ Class Files {
 		global $context;
 
 		// if the file is an image, create a thumbnail for it
-		if(($image_information = Safe::GetImageSize($file_path.$file_name)) && ($image_information[2] >= 1) && ($image_information[2] <= 3)) {
+		if(($image_information = Safe::GetImageSize($file_path.$file_name)) && in_array($image_information[2], array(1, 2, 3, 18))) {
 
 			// derive a thumbnail image
 			$thumbnail_name = 'thumbs/'.$file_name;
@@ -1962,7 +1962,7 @@ Class Files {
 	 *
 	 */
 	public static function is_image($name) {
-		return preg_match('/\.(gif|jpg|jpeg|png)$/i', $name);
+		return preg_match('/\.(gif|jpg|jpeg|png|webp)$/i', $name);
 	}
 
 	/**

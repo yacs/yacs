@@ -44,6 +44,11 @@ Class Image extends Anchor {
 		// actual height
 		$height = $image_information[1];
 
+		// limits apply to the picture as it is displayed
+		$orientation = Image::get_orientation($original, $image_information);
+		if($orientation >= 5)
+			list($width, $height) = array($height, $width);
+
 		// maximum width
 		$maximum_width = 512;
 		if(($variant == 'avatar') && isset($context['avatar_width']) && ($context['avatar_width'] > 10))
@@ -86,10 +91,16 @@ Class Image extends Anchor {
 		if(($adjust_width == $width) && ($adjust_height == $height))
 			return FALSE;
 
+		// back to the layout of stored pixels
+		if($orientation >= 5) {
+			list($width, $height) = array($height, $width);
+			list($adjust_width, $adjust_height) = array($adjust_height, $adjust_width);
+		}
+
 		// create the adjusted image in memory
 		$adjusted = NULL;
                 if(Image::use_magic()) {
-                    $adjusted = $image->resizeImage($adjust_width, $adjust_height, Imagick::FILTER_POINT, 1);
+                    $adjusted = $image->resizeImage($adjust_width, $adjust_height, Imagick::FILTER_LANCZOS, 1);
                 } else {
                     // true colors for JPEG, PNG and WebP (type 18), and transparency for PNG and WebP
                     if(($image_information[2] == 2 || $image_information[2] == 3 || $image_information[2] == 18) && is_callable('ImageCreateTrueColor') && ($adjusted = ImageCreateTrueColor($adjust_width, $adjust_height))) {
@@ -104,6 +115,10 @@ Class Image extends Anchor {
                             ImageCopyResized($adjusted, $image, 0, 0, 0, 0, $adjust_width, $adjust_height, $width, $height);
                     }
                 }
+
+		// GD drops EXIF data, so pixels have to be put upright
+		if($adjusted && ($orientation > 1))
+			$adjusted = Image::straighten($adjusted, $orientation);
 
 		// sanity check
 		if(!$adjusted) {
@@ -220,6 +235,59 @@ Class Image extends Anchor {
 		return $text;
 	}
         
+	/**
+	 * read the orientation of a photo from its EXIF data
+	 *
+	 * Phones save pixels as they come from the sensor, and mention separately how to display them.
+	 * With Imagick the EXIF data is preserved on write, therefore there is nothing to change.
+	 *
+	 * @param string the full path to the file
+	 * @param array image information, as provided by GetImageSize()
+	 * @return int 1 to 8, as per EXIF specification, 1 meaning that the image is already upright
+	 */
+	private static function get_orientation($path, $image_information) {
+
+		// only JPEG files are considered, and the exif extension is optional
+		if(Image::use_magic() || ($image_information[2] != 2) || !is_callable('exif_read_data'))
+			return 1;
+
+		// only headers are read, and corrupted data is ignored
+		$exif = @exif_read_data($path, 'IFD0');
+		if(!is_array($exif) || !isset($exif['Orientation']))
+			return 1;
+
+		$orientation = intval($exif['Orientation']);
+		return (($orientation >= 1) && ($orientation <= 8)) ? $orientation : 1;
+	}
+
+	/**
+	 * put a GD image upright
+	 *
+	 * To be called after the resize, because a rotation duplicates the image in memory.
+	 *
+	 * @param object the GD image
+	 * @param int EXIF orientation, from 1 to 8
+	 * @return object the GD image to use, or FALSE on error
+	 */
+	private static function straighten($image, $orientation) {
+
+		// mirrored images
+		if(in_array($orientation, array(2, 5, 7)))
+			imageflip($image, IMG_FLIP_HORIZONTAL);
+		elseif($orientation == 4)
+			imageflip($image, IMG_FLIP_VERTICAL);
+
+		// angles are counter-clockwise
+		if($orientation == 3)
+			return imagerotate($image, 180, 0);
+		if(($orientation == 6) || ($orientation == 7))
+			return imagerotate($image, 270, 0);
+		if(($orientation == 5) || ($orientation == 8))
+			return imagerotate($image, 90, 0);
+
+		return $image;
+	}
+
          /**
          * Open a image and get informations
          * @param string $path to file image
@@ -306,7 +374,7 @@ Class Image extends Anchor {
 		elseif(isset($context['thumbnail_width']) && ($context['thumbnail_width'] >= 32))
 			$maximum_width = $context['thumbnail_width'];
 		else
-			$maximum_width = 60;
+			$maximum_width = 300;
                 
         // actual height
 		$height = $image_information[1];
@@ -317,7 +385,12 @@ Class Image extends Anchor {
 		elseif(isset($context['thumbnail_height']) && ($context['thumbnail_height'] >= 32))
 			$maximum_height = $context['thumbnail_height'];
 		else
-			$maximum_height = 60;
+			$maximum_height = 300;
+
+		// limits apply to the picture as it is displayed
+		$orientation = Image::get_orientation($original, $image_information);
+		if($orientation >= 5)
+			list($width, $height) = array($height, $width);
 
 		// assume resize is not necessary
 		$thumbnail_height = $height;
@@ -365,10 +438,16 @@ Class Image extends Anchor {
 
 		}
 
+		// back to the layout of stored pixels
+		if($orientation >= 5) {
+			list($width, $height) = array($height, $width);
+			list($thumbnail_width, $thumbnail_height) = array($thumbnail_height, $thumbnail_width);
+		}
+
 		// create the thumbnail in memory
 		$thumbnail = NULL;
                 if(Image::use_magic()) {
-                    $thumbnail = $image->resizeImage($thumbnail_width, $thumbnail_height, Imagick::FILTER_POINT, 1);
+                    $thumbnail = $image->resizeImage($thumbnail_width, $thumbnail_height, Imagick::FILTER_LANCZOS, 1);
                 } else {
                     // true colors for JPEG, PNG and WebP (type 18), and transparency for PNG and WebP
                     if(($image_information[2] == 2 || $image_information[2] == 3 || $image_information[2] == 18) && is_callable('ImageCreateTrueColor') && ($thumbnail = ImageCreateTrueColor($thumbnail_width, $thumbnail_height))) {
@@ -383,6 +462,10 @@ Class Image extends Anchor {
                             ImageCopyResized($thumbnail, $image, 0, 0, 0, 0, $thumbnail_width, $thumbnail_height, $width, $height);
                     }
                 }
+
+		// GD drops EXIF data, so pixels have to be put upright
+		if($thumbnail && ($orientation > 1))
+			$thumbnail = Image::straighten($thumbnail, $orientation);
 
 		// sanity check
 		if(!$thumbnail) {
