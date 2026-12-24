@@ -6,6 +6,7 @@
  * - the main sheet of the skin (knacss, fontawesome, yacss, tune.scss and <skin>.scss)
  * - scss and css files of layouts and overlays
  * - other scss and css files of the skin
+ * - scss files of modules in the directory included, if they have been used once
  *
  * Built files are placed in the directory temporary. A style sheet is built
  * only if its sources are newer, unless a full rebuild is asked for.
