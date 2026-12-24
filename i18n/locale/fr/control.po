@@ -3121,6 +3121,80 @@ msgstr ""
 msgid "The default handler will be set to index.php."
 msgstr "Par défaut, le traitement sera confié à index.php."
 
+#: control/health.php
+msgid "Health of the site"
+msgstr "Santé du site"
+
+#: control/index.php
+#, php-format
+msgid "%s - search engines, content and server checks"
+msgstr "%s - contrôles des moteurs de recherche, des contenus et du serveur"
+
+#: control/health.php
+#, php-format
+msgid "%d problems, %d points to be reviewed, %d checks passed."
+msgstr "Problèmes : %d ; points à revoir : %d ; contrôles réussis : %d."
+
+#: control/health.php
+msgid "Nothing is changed by this page. Follow the links to review each point."
+msgstr "Cette page ne modifie rien. Suivez les liens pour examiner chaque point."
+
+#: control/health.php
+msgid "Check"
+msgstr "Contrôle"
+
+#: control/health.php
+msgid "Result"
+msgstr "Résultat"
+
+#: control/health.php
+msgid "Open"
+msgstr "Ouvrir"
+
+#: control/health.php
+msgid "Show the list"
+msgstr "Afficher la liste"
+
+#: control/health.php
+msgid "Broken links to other web sites"
+msgstr "Liens rompus vers d'autres sites"
+
+#: control/health.php
+msgid "Unused images"
+msgstr "Images inutilisées"
+
+#: control/health.php
+msgid "Orphan pages"
+msgstr "Pages orphelines"
+
+#: control/health.php
+msgid "Orphan sections"
+msgstr "Sections orphelines"
+
+#: control/health.php
+msgid "Orphan categories"
+msgstr "Catégories orphelines"
+
+#: control/health.php
+msgid "Orphan comments"
+msgstr "Commentaires orphelins"
+
+#: control/health.php
+msgid "Orphan files"
+msgstr "Fichiers orphelins"
+
+#: control/health.php
+msgid "Suspicious content"
+msgstr "Contenus suspects"
+
+#: control/health.php
+msgid "Integrity of the software"
+msgstr "Intégrité du logiciel"
+
+#: control/health.php
+msgid "Other checks"
+msgstr "Autres contrôles"
+
 #~ msgid "%s - to change rendering of dynamic Flash objects"
 #~ msgstr "%s - pour modifier le rendu visuel des objets Flash dynamiques"
 

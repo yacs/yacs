@@ -505,6 +505,282 @@ msgstr "Supprimer les fichiers de mise à jour."
 msgid "Switch the server on"
 msgstr "Démarrer le serveur"
 
+#: shared/health.php
+msgid "Search engines"
+msgstr "Moteurs de recherche"
+
+#: shared/health.php
+msgid "Content and media"
+msgstr "Contenus et médias"
+
+#: shared/health.php
+msgid "Server and security"
+msgstr "Serveur et sécurité"
+
+#: shared/health.php
+msgid "For information"
+msgstr "Pour information"
+
+#: shared/health.php
+msgid "To be reviewed"
+msgstr "À revoir"
+
+#: shared/health.php
+msgid "Problem"
+msgstr "Problème"
+
+#: shared/health.php
+msgid "Empty sections open to search engines"
+msgstr "Sections vides ouvertes aux moteurs de recherche"
+
+#: shared/health.php
+msgid "A page without content is reported as a soft 404. Add some text, publish pages, or restrict access."
+msgstr "Une page sans contenu est signalée comme « soft 404 ». Ajoutez un texte, publiez des pages ou restreignez l'accès."
+
+#: shared/health.php
+msgid "Empty categories open to search engines"
+msgstr "Catégories vides ouvertes aux moteurs de recherche"
+
+#: shared/health.php
+msgid "A page without content is reported as a soft 404. Add some text, assign pages, or delete the category."
+msgstr "Une page sans contenu est signalée comme « soft 404 ». Ajoutez un texte, rattachez des pages ou supprimez la catégorie."
+
+#: shared/health.php
+msgid "Published pages without introduction nor text"
+msgstr "Pages publiées sans introduction ni texte"
+
+#: shared/health.php
+msgid "Search engines get no description for these pages."
+msgstr "Les moteurs de recherche ne reçoivent aucune description de ces pages."
+
+#: shared/health.php
+msgid "Published pages without introduction"
+msgstr "Pages publiées sans introduction"
+
+#: shared/health.php
+msgid "The description given to search engines is cut from the beginning of the text. An introduction written for this purpose is better."
+msgstr "La description fournie aux moteurs de recherche est tirée du début du texte. Une introduction rédigée dans ce but est préférable."
+
+#: shared/health.php
+msgid "Published pages that share the same title"
+msgstr "Pages publiées portant le même titre"
+
+#: shared/health.php
+msgid "Search engines may consider these pages as duplicates."
+msgstr "Les moteurs de recherche peuvent considérer ces pages comme des doublons."
+
+#: shared/health.php
+msgid "Titles longer than 70 characters"
+msgstr "Titres de plus de 70 caractères"
+
+#: shared/health.php
+msgid "Search engines cut long titles in their results."
+msgstr "Les moteurs de recherche coupent les titres longs dans leurs résultats."
+
+#: shared/health.php
+msgid "Published pages without image"
+msgstr "Pages publiées sans image"
+
+#: shared/health.php
+msgid "Social networks and search engines get the default image of the site for these pages."
+msgstr "Les réseaux sociaux et les moteurs de recherche reçoivent l'image par défaut du site pour ces pages."
+
+#: shared/health.php
+msgid "Default image to share pages"
+msgstr "Image de partage par défaut"
+
+#: shared/health.php
+msgid "Put og-default.jpg or og-default.png at the root of the skin, at least 1200 pixels wide."
+msgstr "Placez og-default.jpg ou og-default.png à la racine du skin, avec une largeur d'au moins 1200 pixels."
+
+#: shared/health.php
+msgid "Pages with relative links (../)"
+msgstr "Pages avec des liens relatifs (../)"
+
+#: shared/health.php
+msgid "These links are broken as soon as the site moves to another folder. Prefer links starting with a slash."
+msgstr "Ces liens sont rompus dès que le site change de dossier. Préférez des liens commençant par une barre oblique."
+
+#: shared/health.php
+msgid "Description of the site"
+msgstr "Description du site"
+
+#: shared/health.php
+msgid "missing or left by default"
+msgstr "absente ou laissée par défaut"
+
+#: shared/health.php
+msgid "This text describes the front page to search engines."
+msgstr "Ce texte décrit la page d'accueil aux moteurs de recherche."
+
+#: shared/health.php
+#, php-format
+msgid "%d characters"
+msgstr "%d caractères"
+
+#: shared/health.php
+msgid "missing"
+msgstr "introuvable"
+
+#: shared/health.php
+msgid "Search engines will crawl technical folders of the server."
+msgstr "Les moteurs de recherche vont explorer les dossiers techniques du serveur."
+
+#: shared/health.php
+msgid "robots.txt forbids the whole site."
+msgstr "robots.txt interdit tout le site."
+
+#: shared/health.php
+msgid "present"
+msgstr "présent"
+
+#: shared/health.php
+msgid "Additional meta tags"
+msgstr "Balises meta supplémentaires"
+
+#: shared/health.php
+msgid "A noindex tag has been added to every page of the site."
+msgstr "Une balise noindex a été ajoutée à toutes les pages du site."
+
+#: shared/health.php
+msgid "Images missing on disk"
+msgstr "Images absentes du disque"
+
+#: shared/health.php
+msgid "Images heavier than 1 MB"
+msgstr "Images de plus de 1 Mo"
+
+#: shared/health.php
+msgid "Heavy images slow pages down, and search engines take loading time into account."
+msgstr "Les images lourdes ralentissent les pages, et les moteurs de recherche tiennent compte du temps de chargement."
+
+#: shared/health.php
+msgid "Files missing on disk"
+msgstr "Fichiers absents du disque"
+
+#: shared/health.php
+msgid "Pages waiting for publication"
+msgstr "Pages en attente de publication"
+
+#: shared/health.php
+msgid "This version of PHP is not supported anymore."
+msgstr "Cette version de PHP n'est plus prise en charge."
+
+#: shared/health.php
+msgid "Server switch"
+msgstr "Interrupteur du serveur"
+
+#: shared/health.php
+msgid "off"
+msgstr "inactif"
+
+#: shared/health.php
+msgid "on"
+msgstr "actif"
+
+#: shared/health.php
+msgid "Demonstration mode"
+msgstr "Mode démonstration"
+
+#: shared/health.php
+msgid "Debug mode"
+msgstr "Mode débogage"
+
+#: shared/health.php
+msgid "Turn it off once the investigation is over."
+msgstr "Désactivez-le une fois les recherches terminées."
+
+#: shared/health.php
+msgid "Scripts to run once"
+msgstr "Scripts à exécuter une seule fois"
+
+#: shared/health.php
+msgid "Javascript bundles"
+msgstr "Regroupements Javascript"
+
+#: shared/health.php
+msgid "older than their sources"
+msgstr "plus anciens que leurs sources"
+
+#: shared/health.php
+msgid "up to date"
+msgstr "à jour"
+
+#: shared/health.php
+msgid "Scheduled tasks"
+msgstr "Tâches planifiées"
+
+#: shared/health.php
+msgid "never"
+msgstr "jamais"
+
+#: shared/health.php
+msgid "cron.php is not launched by the server. Hourly and daily jobs do not run."
+msgstr "cron.php n'est pas lancé par le serveur. Les tâches horaires et quotidiennes ne s'exécutent pas."
+
+#: shared/health.php
+msgid "cron.php has not run for more than three hours."
+msgstr "cron.php n'a pas été exécuté depuis plus de trois heures."
+
+#: shared/health.php
+msgid "Protection of the temporary folder"
+msgstr "Protection du dossier temporaire"
+
+#: shared/health.php
+msgid "temporary/.htaccess is missing: logs and backups can be downloaded by anyone."
+msgstr "temporary/.htaccess est absent : n'importe qui peut télécharger les journaux et les sauvegardes."
+
+#: shared/health.php
+msgid "Backups left on the server"
+msgstr "Sauvegardes laissées sur le serveur"
+
+#: shared/health.php
+msgid "Download them, then delete them from the server."
+msgstr "Téléchargez-les, puis supprimez-les du serveur."
+
+#: shared/health.php
+msgid "Administration tools at the root of the site"
+msgstr "Outils d'administration à la racine du site"
+
+#: shared/health.php
+msgid "Anyone can try to use them. Delete them once the work is over."
+msgstr "N'importe qui peut tenter de les utiliser. Supprimez-les une fois le travail terminé."
+
+#: shared/health.php
+msgid "Installation window"
+msgstr "Fenêtre d'installation"
+
+#: shared/health.php
+msgid "The installation is over, delete this file."
+msgstr "L'installation est terminée, supprimez ce fichier."
+
+#: shared/health.php
+#, php-format
+msgid "%s s on average, %d calls"
+msgstr "%s s en moyenne, %d appels"
+
+#: shared/health.php
+msgid "Slow scripts"
+msgstr "Scripts lents"
+
+#: shared/health.php
+msgid "Scripts that take more than one second on average, over more than 20 calls. See the tab Performance."
+msgstr "Scripts qui prennent plus d'une seconde en moyenne, sur plus de 20 appels. Voir l'onglet Performance."
+
+#: shared/health.php
+msgid "Temporary folder"
+msgstr "Dossier temporaire"
+
+#: shared/health.php
+#, php-format
+msgid "and %d more"
+msgstr "et %d de plus"
+
+#: shared/health.php
+#, php-format
+msgid "%s MB"
+msgstr "%s Mo"
+
 #~ msgid "XML error: %s at line %d"
 #~ msgstr "Erreur XML : %s à la ligne %d"
 
