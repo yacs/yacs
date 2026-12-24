@@ -1,0 +1,70 @@
+/**
+ * Base skin -- design settings
+ *
+ * This is THE file to edit to adapt the skin to a site: colors, fonts,
+ * widths and position of the side column.
+ *
+ * It is put before any scss compilation (skin, layouts, overlays):
+ * declare variables only here, never rules.
+ *
+ * Contrast ratios are given against white, and must remain
+ * at least 4.5:1 for texts and 3:1 for borders of controls (RGAA 3.2, 3.3).
+ *
+ * $author Christian Loubechine
+ * $reference
+ * $license http://www.gnu.org/copyleft/lesser.txt GNU Lesser General Public License
+ */
+
+////////////
+// colors
+//
+$base-primary        : #1f4f8f !default;   // links, menu, buttons -- 8.2:1
+$base-primary-dark   : #163a69 !default;   // hover and current item -- 11.4:1
+$base-text           : #1e1e1e !default;   // body text -- 16.7:1
+$base-muted          : #595959 !default;   // discreet texts -- 7:1
+$base-background     : #ffffff !default;   // page background
+$base-surface        : #f3f5f8 !default;   // header, footer and side boxes
+$base-border         : #767676 !default;   // borders of form controls -- 4.5:1
+$base-separator      : #d0d5dc !default;   // decorative lines only
+$base-focus          : #0b5cd5 !default;   // keyboard focus ring -- 6:1
+
+////////////
+// fonts
+//
+// system fonts: no download, no tracking, no licence to check
+$base-font           : system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !default;
+$base-font-titles    : $base-font !default;
+$base-line-height    : 1.6 !default;
+
+////////////
+// layout
+//
+$base-max-width      : 75rem !default;     // whole page (1200px)
+$base-aside-width    : 18rem !default;     // side column (288px)
+$base-aside-position : right !default;     // right or left
+$base-gap            : 2rem !default;      // space between columns
+$base-measure        : 72ch !default;      // longest line of text, for reading comfort
+
+////////////
+// settings of the core styles (skins/_reference/variables.scss)
+//
+$color-link          : $base-primary;
+$color-lesser        : $base-muted;
+$command-opacity     : 1;
+$color-enlighter     : rgba(0,0,0,.15);    // hover veil: darkens, so white texts keep their contrast
+$color-tabs-borders  : #949494;            // 3:1, borders of edition tabs
+$color-tabs          : $base-surface;
+$color-nav-tabs      : $base-primary;
+$color-nav-back      : $base-primary;
+$color-nav-cur-bckg  : $base-primary-dark;
+$font-size-nav       : 1em;
+$border-nav-bottom   : none;
+$color-button        : $base-primary;
+$color-button-light  : $base-primary-dark;
+$button-padding      : .5em 1em;
+$button-radius-top-left  : .25em;
+$button-radius-top-right : .25em;
+$button-radius-bot-left  : .25em;
+$button-radius-bot-right : .25em;
+$caution-color       : #b3261e;            // 6.5:1
+$note-color          : $base-primary;

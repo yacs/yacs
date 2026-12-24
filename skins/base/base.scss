@@ -1,0 +1,585 @@
+/**
+ * Base skin -- style sheet
+ *
+ * Compiled after yacss (styles of core components), without knacss.
+ * Settings are in tune.scss: change them there first.
+ *
+ * 1. Custom properties
+ * 2. Reset and page
+ * 3. Texts, links and focus
+ * 4. Quick access links
+ * 5. Header
+ * 6. Main menu
+ * 7. Bread crumbs
+ * 8. Layout: one or two columns
+ * 9. Side column
+ * 10. Footer
+ * 11. Forms, buttons and tables
+ * 12. Core classes that came from knacss
+ * 13. Adjustments of yacss for a 16px root
+ * 14. Reduced motion and print
+ *
+ * $author Christian Loubechine
+ * $reference
+ * $license http://www.gnu.org/copyleft/lesser.txt GNU Lesser General Public License
+ */
+
+////////////
+// 1. Custom properties -- for scripts and for rules added in the content
+//
+:root {
+    --base-primary: #{$base-primary};
+    --base-primary-dark: #{$base-primary-dark};
+    --base-text: #{$base-text};
+    --base-muted: #{$base-muted};
+    --base-background: #{$base-background};
+    --base-surface: #{$base-surface};
+    --base-border: #{$base-border};
+    --base-focus: #{$base-focus};
+}
+
+////////////
+// 2. Reset and page
+//
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 100%;                // 1rem = 16px, or what the surfer has chosen
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: $base-font;
+    line-height: $base-line-height;
+    color: $base-text;
+    background: $base-background;
+}
+
+img, svg, video, iframe {
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+////////////
+// 3. Texts, links and focus
+//
+h1, h2, h3, h4, h5, h6 {
+    font-family: $base-font-titles;
+    line-height: 1.25;
+    margin: 1.5em 0 .5em;
+}
+
+h1 {
+    font-size: unquote("clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem)");
+    margin-top: 0;
+}
+
+h2 {
+    font-size: unquote("clamp(1.4rem, 1.2rem + 1vw, 1.875rem)");
+}
+
+h3 {
+    font-size: 1.25rem;
+}
+
+h4 {
+    font-size: 1.1rem;
+}
+
+p, ul, ol, dl, blockquote, figure, table {
+    margin: 0 0 1em;
+}
+
+// links are underlined: color alone does not tell them (RGAA 10.6)
+a {
+    color: $base-primary;
+    text-decoration: underline;
+    text-underline-offset: .15em;
+}
+
+a:visited {
+    color: $base-primary-dark;
+}
+
+a:hover {
+    color: $base-primary-dark;
+    text-decoration-thickness: .15em;
+}
+
+// a visible focus for every control (RGAA 10.7)
+:focus-visible {
+    outline: 3px solid $base-focus;
+    outline-offset: 2px;
+}
+
+// the main content gets the focus from the quick access link only
+.base-main:focus {
+    outline: none;
+}
+
+////////////
+// 4. Quick access links -- hidden by yacss (.y-away) until one of them gets the focus
+//
+.base-skiplinks ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+////////////
+// 5. Header
+//
+.base-header {
+    background: $base-surface;
+    border-top: 4px solid $base-primary;
+}
+
+.base-header-inner {
+    max-width: $base-max-width;
+    margin: 0 auto;
+    padding: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+}
+
+#header_title {
+    margin: 0;
+    font-size: unquote("clamp(1.4rem, 1.2rem + 1vw, 1.9rem)");
+    font-weight: 700;
+    line-height: 1.2;
+
+    a {
+        color: $base-text;
+        text-decoration: none;
+    }
+}
+
+#header_slogan {
+    margin: .25rem 0 0;
+    color: $base-muted;
+}
+
+.base-search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: .25rem .5rem;
+
+    label {
+        flex-basis: 100%;
+        font-size: .9rem;
+    }
+
+    input {
+        flex: 1 1 12rem;
+    }
+}
+
+////////////
+// 6. Main menu -- built by yacss (.y-tabs), reshaped by Skin::base_menu()
+//
+#site_menu {
+    min-height: 0;
+
+    & > ul {
+        max-width: $base-max-width;
+        margin: 0 auto;
+        padding: 0 1rem;
+
+        & > li > a {
+            display: flex;
+            align-items: center;
+            min-height: 2.75rem;    // 44px, touch friendly
+            margin: 0;
+            padding: .5rem 1rem;
+            text-decoration: none;
+            font-weight: 600;
+
+            &:hover {
+                text-decoration: underline;
+            }
+
+            // the white ring stands out on the colored bar
+            &:focus-visible {
+                outline: 3px solid #fff;
+                outline-offset: -5px;
+            }
+
+            // current section: a line, not only a color (RGAA 3.1)
+            &[aria-current] {
+                @include x-readable-text-color($base-primary-dark);
+                background-color: $base-primary-dark;
+                box-shadow: inset 0 -4px 0 currentColor;
+            }
+        }
+    }
+}
+
+// the button exists only with javascript, and only on small screens
+.base-menu-toggle {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: .5rem 1rem;
+    border: 0;
+    font: inherit;
+    font-weight: 600;
+    @include x-readable-text-color($base-primary);
+    background: $base-primary;
+    cursor: pointer;
+
+    // a chevron, pointing down when closed
+    &::after {
+        content: "";
+        width: .5em;
+        height: .5em;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: rotate(45deg) translateY(-25%);
+    }
+
+    &[aria-expanded="true"]::after {
+        transform: rotate(-135deg) translateY(-25%);
+    }
+
+    &:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: -5px;
+    }
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+@media (max-width: #{$medium - 1px}) {
+    .base-menu-toggle[aria-expanded="false"] + ul {
+        display: none;
+    }
+}
+
+@media (min-width: $medium) {
+    .base-menu-toggle {
+        display: none;
+    }
+}
+
+////////////
+// 7. Bread crumbs
+//
+.base-breadcrumb {
+    grid-area: crumbs;
+    font-size: .9rem;
+    color: $base-muted;
+
+    ol {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    li + li::before {
+        content: "\203A";           // a single right-pointing angle
+        margin: 0 .5em;
+    }
+}
+
+////////////
+// 8. Layout: one or two columns
+//
+// small screens: one column, in the order of the source
+// large screens: a side column if the page has one (body.base-has-aside)
+//
+.base-layout {
+    flex: 1 0 auto;                 // the footer stays at the bottom
+    width: 100%;
+    max-width: $base-max-width;
+    margin: 0 auto;
+    padding: 1rem 1rem 3rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "crumbs" "main" "aside";
+    gap: 1.5rem $base-gap;
+    align-content: start;
+}
+
+.base-main {
+    grid-area: main;
+    min-width: 0;
+
+    // a comfortable length of lines
+    p, li, dd, blockquote {
+        max-width: $base-measure;
+    }
+}
+
+.base-aside {
+    grid-area: aside;
+    min-width: 0;
+}
+
+@media (min-width: $large) {
+    .base-has-aside .base-layout {
+        @if $base-aside-position == left {
+            grid-template-columns: $base-aside-width minmax(0, 1fr);
+            grid-template-areas: "crumbs crumbs" "aside main";
+        } @else {
+            grid-template-columns: minmax(0, 1fr) $base-aside-width;
+            grid-template-areas: "crumbs crumbs" "main aside";
+        }
+    }
+}
+
+////////////
+// 9. Side column -- boxes of yacss
+//
+.#{$yacs-namespace}navigation-box,
+.#{$yacs-namespace}extra-box {
+    margin: 0 0 1.5rem;
+    padding: 1rem;
+    background: $base-surface;
+    border-radius: .25rem;
+
+    ul {
+        margin: 0;
+        padding: 0;
+    }
+
+    li {
+        margin: 0 0 .25rem;
+    }
+
+    a {
+        text-decoration: underline;
+    }
+}
+
+////////////
+// 10. Footer
+//
+.base-footer {
+    margin-top: auto;
+    background: $base-surface;
+    border-top: 4px solid $base-primary;
+    font-size: .9rem;
+}
+
+.base-footer-inner {
+    max-width: $base-max-width;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
+}
+
+.base-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.5rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.base-copyright {
+    margin: 0;
+    color: $base-muted;
+}
+
+////////////
+// 11. Forms, buttons and tables
+//
+input, select, textarea, button {
+    font: inherit;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="hidden"]),
+select,
+textarea {
+    max-width: 100%;
+    min-height: 2.75rem;
+    padding: .4rem .6rem;
+    color: $base-text;
+    background: $base-background;
+    border: 1px solid $base-border;    // 3:1 at least (RGAA 3.3)
+    border-radius: .25rem;
+}
+
+textarea {
+    width: 100%;
+}
+
+// buttons without a class of their own
+button:not([class]),
+input[type="submit"]:not([class]),
+input[type="button"]:not([class]),
+.base-search button {
+    @include x-button();
+    min-height: 2.75rem;
+    margin: 0;
+    border: 0;
+}
+
+table {
+    border-collapse: collapse;
+    max-width: 100%;
+}
+
+th, td {
+    padding: .4rem .6rem;
+    border: 1px solid $base-separator;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: $base-surface;
+}
+
+////////////
+// 12. Core classes that came from knacss
+//
+.visually-hidden,
+.sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.h3-like {
+    font-family: $base-font-titles;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0 0 .5rem;
+}
+
+.tiny {
+    font-size: .8rem;
+}
+
+.small {
+    font-size: .9rem;
+}
+
+.big {
+    font-size: 1.25rem;
+}
+
+.txtright {
+    text-align: right;
+}
+
+.flex-container {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.pas {
+    padding: .5rem;
+}
+
+.mas {
+    margin: .5rem;
+}
+
+.mbn {
+    margin-bottom: 0;
+}
+
+.alert--warning {
+    padding: 1rem;
+    border-left: 4px solid $caution-color;
+    background: $base-surface;
+}
+
+////////////
+// 13. Adjustments of yacss, written for a root of 10px
+//
+.#{$yacs-namespace}button,
+.#{$yacs-namespace}neighbours a {
+    line-height: 1.5;
+}
+
+.#{$yacs-namespace}sidebar-box {
+    font-size: .9rem;
+}
+
+// folded boxes: light text on grey is too pale (RGAA 3.2)
+.#{$yacs-namespace}folder-header {
+    color: $base-text;
+    background-color: $base-surface;
+    border-left: 4px solid $base-primary;
+    padding-left: 24px;
+}
+
+.#{$yacs-namespace}folder-body {
+    border-color: $base-separator;
+}
+
+////////////
+// 14. Reduced motion and print
+//
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media print {
+    .base-skiplinks,
+    .base-search,
+    #site_menu,
+    .base-breadcrumb,
+    .base-aside,
+    .base-footer-links {
+        display: none;
+    }
+
+    .base-header,
+    .base-footer {
+        background: none;
+        border: 0;
+    }
+
+    .base-layout {
+        display: block;
+        max-width: none;
+        padding: 0;
+    }
+
+    a {
+        color: inherit;
+    }
+}

@@ -68,7 +68,7 @@ elseif(!Surfer::is_associate()) {
 	Logger::error(i18n::s('You are not allowed to perform this operation.'));
 
 // it is not allowed to rewrite one reference template
-} elseif(isset($_REQUEST['directory']) && preg_match('/^(mu|starterfive)$/', $_REQUEST['directory'])) {
+} elseif(isset($_REQUEST['directory']) && preg_match('/^(base|mu|starterfive)$/', $_REQUEST['directory'])) {
 	Safe::header('Status: 401 Unauthorized', TRUE, 401);
 	Logger::error(i18n::s('You are not allowed to perform this operation.'));
 
@@ -166,6 +166,9 @@ elseif(!Surfer::is_associate()) {
 			// the target file
 			if($file == '/'.$skin.'.css')
 				$target = 'skins/'.$directory.'/'.$directory.'.css';
+			// the main scss sheet is named after the skin too
+			elseif($file == '/'.$skin.'.scss')
+				$target = 'skins/'.$directory.'/'.$directory.'.scss';
 			else
 				$target = 'skins/'.$directory.$file;
 
