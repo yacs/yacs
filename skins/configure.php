@@ -129,10 +129,10 @@
  * Default value is 20480 bytes.
  *
  * [*] [code]thumbnail_width[/code] - the maximum width, in pixels, for thumbnail images.
- * Default value is 60 pixels.
+ * Default value is 300 pixels.
  *
  * [*] [code]thumbnail_height[/code] - the maximum height, in pixels, for thumbnail images.
- * Default value is 60 pixels.
+ * Default value is 300 pixels.
  *
  * @see images/edit.php
  *
@@ -631,9 +631,9 @@ elseif(!Surfer::is_associate()) {
 	// thumbnail images
 	$label = i18n::s('Thumbnail images');
 	if(!isset($context['thumbnail_width']) || !$context['thumbnail_width'])
-		$context['thumbnail_width'] = 200;
+		$context['thumbnail_width'] = 300;
 	if(!isset($context['thumbnail_height']) || !$context['thumbnail_height'])
-		$context['thumbnail_height'] = 200;
+		$context['thumbnail_height'] = 300;
 	if(!isset($context['classes_for_thumbnail_images']))
 		$context['classes_for_thumbnail_images'] = '';
 	if(!isset($context['thumbnail_threshold']) || !$context['thumbnail_threshold'])

@@ -1508,7 +1508,7 @@ Class Skin_Skeleton {
                 $image = tag::_('img', 'src="'.$href.'" alt="'.$title.'" '.tag::_class($more_styles, NO_CLASS_PREFIX));
 
 		// add a link
-		if($link && preg_match('/\.(gif|jpeg|jpg|png)$/i', $link) && !preg_match('/\blarge\b/', $variant))
+		if($link && preg_match('/\.(gif|jpeg|jpg|png|webp)$/i', $link) && !preg_match('/\blarge\b/', $variant))
 			//$text .= '<a href="'.$link.'" class="image_show">'.$image.'</a>';
                         $text .= tag::_('a', 'href="'.$link.'"'.tag::_class('/image-show'),$image);
 		elseif($link) {
