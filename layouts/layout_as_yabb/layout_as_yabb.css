@@ -1,26 +1,25 @@
 /**
- * yabb layout: a table of discussion threads
+ * yabb layout: a table of discussion boards, or of discussion threads
  *
- * <table class="yabb">
+ * <table class="yabb yabb_board">
  * <thead>
  *  <tr>
- *    <th>Topic</th>
+ *    <th class="yabb_main">Topic</th>
  *    ...
- *    <th>Last post</th>
+ *    <th class="yabb_last">Last post</th>
  *  </tr>
  * </thead>
  * <tbody>
  *  <tr class="odd">
- *    <td><a>title</a><br />introduction<p '.tag::_class('details').'>some details</p></td>
- *    <td>...</td>
+ *    <td class="yabb_main" data-label="Topic">...</td>
+ *    ...
  *  </tr>
- *  <tr class="even">
- *    <td><a>title</a><br />introduction<p '.tag::_class('details').'>some details</p></td>
- *    <td>...</td>
- *  </tr>
- *  ...
  * </tbody>
  * </table>
+ *
+ * Rules are bound to yabb_board, since the class yabb is also used by
+ * comments/layout_comments_as_updates.php.
+ * Colors are inherited from the skin.
  *
  * @author Bernard Paques
  * @author Alexis Raimbault
@@ -28,19 +27,212 @@
  * @license http://www.gnu.org/copyleft/lesser.txt GNU Lesser General Public License
  */
 
-.yabb {
-	width: 98%;
-	margin: 0px 1px;
-	padding: 0;
+table.yabb_board {
+	display: table;
+	width: 100%;
+	min-width: 0;
+	margin: 0 0 1.5em;
+	border-collapse: collapse;
+	table-layout: auto;
 }
 
-.yabb td {
+table.yabb_board thead {
+	display: table-header-group;
+}
+
+table.yabb_board tbody {
+	display: table-row-group;
+}
+
+table.yabb_board tr {
+	display: table-row;
+	border-bottom: 1px solid rgba(128, 128, 128, .4);
+}
+
+table.yabb_board th,
+table.yabb_board td {
+	display: table-cell;
 	position: static;
+	width: auto;
+	padding: .75em;
+	text-align: left;
+	vertical-align: top;
+	overflow-wrap: break-word;
 }
 
-.yabb .family { /* to introduce several successive sections in a forum */
-	font-weight: bold;
-	color: #222;
+table.yabb_board th {
+	vertical-align: bottom;
 }
 
+table.yabb_board .yabb_number {
+	text-align: right;
+	white-space: nowrap;
+}
 
+table.yabb_board .yabb_last {
+	width: 28%;
+}
+
+table.yabb_board .yabb_thumbnail {
+	float: left;
+	margin: 0 .75em .25em 0;
+}
+
+table.yabb_board .yabb_thumbnail img {
+	display: block;
+	width: 4em;
+	height: 4em;
+	object-fit: cover;
+}
+
+table.yabb_board .yabb_introduction {
+	margin-top: .25em;
+}
+
+table.yabb_board ul.compact,
+table.yabb_board ul.yabb_pages {
+	margin: .5em 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* shortcuts to pages of comments, at least 24px wide to be easily touched */
+table.yabb_board ul.yabb_pages {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .25em;
+}
+
+table.yabb_board .yabb_pages a {
+	display: block;
+	box-sizing: border-box;
+	min-width: 24px;
+	min-height: 24px;
+	padding: 0 .4em;
+	line-height: 22px;
+	text-align: center;
+	border: 1px solid currentColor;
+	border-radius: 3px;
+}
+
+/* the color of a category */
+table.yabb_board .yabb_color {
+	padding-left: .35em;
+	border-left: .35em solid;
+}
+
+/* buttons added by layout_as_yabb.js */
+table.yabb_board .yabb_sort {
+	min-height: 24px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	text-align: inherit;
+	cursor: pointer;
+}
+
+table.yabb_board .yabb_sort:hover {
+	text-decoration: underline;
+}
+
+table.yabb_board .yabb_sort:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+table.yabb_board .yabb_sort::after {
+	content: "\2195";
+	content: "\2195" / "";
+	display: inline-block;
+	width: 1em;
+	margin-left: .25em;
+	text-align: center;
+}
+
+table.yabb_board th[aria-sort="ascending"] .yabb_sort::after {
+	content: "\2191";
+	content: "\2191" / "";
+}
+
+table.yabb_board th[aria-sort="descending"] .yabb_sort::after {
+	content: "\2193";
+	content: "\2193" / "";
+}
+
+/* one block per row on small screens */
+@media (max-width: 767px) {
+
+	table.yabb_board,
+	table.yabb_board tbody,
+	table.yabb_board tr,
+	table.yabb_board td {
+		display: block;
+	}
+
+	/* headers are hidden, but still available to assistive technologies */
+	table.yabb_board thead {
+		display: block;
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	/* except if they can be used to sort rows */
+	table.yabb_sortable thead {
+		position: static;
+		width: auto;
+		height: auto;
+		overflow: visible;
+		clip-path: none;
+		white-space: normal;
+	}
+
+	table.yabb_sortable thead tr {
+		display: flex;
+		flex-wrap: wrap;
+		gap: .25em 1em;
+	}
+
+	table.yabb_sortable th,
+	table.yabb_sortable th.yabb_last {
+		display: block;
+		width: auto;
+		padding: 0;
+	}
+
+	table.yabb_board tr {
+		padding: .75em;
+	}
+
+	table.yabb_board td,
+	table.yabb_board .yabb_last {
+		width: auto;
+		padding: .15em 0;
+	}
+
+	table.yabb_board .yabb_number {
+		text-align: left;
+	}
+
+	table.yabb_board td:not(.yabb_main)::before {
+		content: attr(data-label) "\00a0: ";
+		font-weight: bold;
+	}
+
+	table.yabb_board .yabb_edition {
+		display: inline;
+	}
+}
+
+@media print {
+	table.yabb_board .yabb_sort::after {
+		content: none;
+	}
+}

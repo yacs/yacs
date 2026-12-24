@@ -16,6 +16,9 @@
  * The title of each article is also a link to the article itself.
  * A title attribute of the link displays the reference to use to link to the page (Thanks to Anatoly).
  *
+ * Articles can be sorted from the headers of the table, see layout_as_yabb.js.
+ * The table has the class 'yabb_board', because 'yabb' is also used for threads of comments.
+ *
  * @see sections/view.php
  *
  * The initial development of YACS forum has been heavily inspired by YABB.
@@ -46,278 +49,332 @@ Class Layout_as_yabb extends Layout_interface {
     
 
 	/**
-	 * list sections as topics in a forum
+	 * list sections as boards, or articles as topics, in a forum
 	 *
 	 * @param resource the SQL result
 	 * @return string the rendered text
-	**/
+	 *
+	 * @see layouts/layout.php
+	 */
 	function layout($result) {
-		global $context;
 
-		// output as a string
-		$text = '';
-                
-                // empty list
+		// empty list
 		if(!SQL::count($result))
-			return $text;
-                
-                // page size for comments
-                include_once $context['path_to_root'].'comments/layout_comments_as_updates.php';
-                $layout = new Layout_comments_as_updates();
+			return '';
 
-		// build a list of sections
-		$family = '';
-		$first = TRUE;
-		while($item = SQL::fetch($result)) {
+		$text = '';
 
-			// change the family
-			if(isset($item['family']) && $item['family'] != $family) {
-				$family = $item['family'];
+		// one table per family of sections
+		if($this->listed_type == 'section') {
+			$family = '';
+			$rows = array();
+			while($item = SQL::fetch($result)) {
 
-				// close last table only if a section has been already listed
-				if(!$first) {
-				    $text .= Skin::table_suffix();
+				// change the family
+				if(isset($item['family']) && ($item['family'] != $family)) {
+					$text .= $this->build_table($rows, $family);
+					$family = $item['family'];
+					$rows = array();
 				}
-				// show the family
-				$text .= '<h2><span>'.$family.'&nbsp;</span></h2>'."\n"
-					.Skin::table_prefix('yabb')
-					.Skin::table_row(array(i18n::s('Board'), 'center='.i18n::s('Topics'), i18n::s('Last post')), 'header');
-			} elseif($first) {
-			    $text .= Skin::table_prefix('yabb');
-			    $text .= Skin::table_row(array(i18n::s('Board'), 'center='.i18n::s('Topics'), i18n::s('Last post')), 'header');
+
+				$rows[] = $this->build_board($item);
 			}
-                        
-                        $entity = new $this->listed_type($item);
-                        
-                        $overlay = $entity->overlay;
+			$text .= $this->build_table($rows, $family);
 
-			// done with this case
-			$first = FALSE;
-
-			// reset everything
-			$prefix = $label = $suffix = $icon = '';
-                        
-                        // signal articles to be published
-			if(isset($item['publish_date']) && ( ($item['publish_date'] <= NULL_DATE) || ($item['publish_date'] > gmdate('Y-m-d H:i:s'))))
-				$prefix .= DRAFT_FLAG;
-
-			// signal restricted and private sections
-			if($item['active'] == 'N')
-				$prefix .= PRIVATE_FLAG;
-			elseif($item['active'] == 'R')
-				$prefix .= RESTRICTED_FLAG;
-
-			// indicate the id in the hovering popup
-                        if($this->listed_type == 'section')
-                            $hover = i18n::s('View the section');
-                        else
-                            $hover = i18n::s('View the page');
-                        
-			if(Surfer::is_member())
-				$hover .= ' ['.$entity.']';
-
-			// the url to view this item
-			$url = $entity->get_permalink($item);
-
-			// use the title as a link to the page
-			$title = Skin::build_link($url, Codes::beautify_title($entity->get_title()), 'basic', $hover);
-
-			// also use a clickable thumbnail, if any
-			if($this->listed_type == 'section' && $item['thumbnail_url'])
-				$prefix = Skin::build_link($url, '<img src="'.$item['thumbnail_url'].'" alt="" title="'.encode_field($hover).'" class="left_image" />', 'basic', $hover)
-					.$prefix;
-
-			// flag sections updated recently
-			if(($item['expiry_date'] > NULL_DATE) && ($item['expiry_date'] <= $context['now']))
-				$suffix = EXPIRED_FLAG.' ';
-			elseif($item['create_date'] >= $context['fresh'])
-				$suffix = NEW_FLAG.' ';
-			elseif($item['edit_date'] >= $context['fresh'])
-				$suffix = UPDATED_FLAG.' ';
-                        
-                        // rating
-			if(isset($item['rating_count']) && $item['rating_count'] && !$entity->has_option('without_rating'))
-				$suffix .= ' '.Skin::build_link(Articles::get_url($item['id'], 'like'), Skin::build_rating_img((int)round($item['rating_sum'] / $item['rating_count'])), 'basic nofollow');
-
-			// board introduction
-                        $suffix .= BR.Codes::beautify_introduction($entity->get_introduction());
-                        
-                        // insert overlay data, if any
-			if(is_object($overlay))
-				$suffix .= $overlay->get_text('list', $item);
-			
-
-                        if($this->listed_type == 'section') {        
-                            // more details
-                            $details = '';
-                            $more = array();
-
-                            // board moderators
-                            if($moderators = Sections::list_editors_by_name($item, 0, 7, 'comma5'))
-                                    $more[] = sprintf(i18n::ns('Moderator: %s', 'Moderators: %s', count($moderators)), $moderators);
-
-                            // children boards
-                            if($children = Sections::list_by_title_for_anchor('section:'.$item['id'], 0, COMPACT_LIST_SIZE, 'comma'))
-                                    $more[] = sprintf(i18n::ns('Child board: %s', 'Child boards: %s', count($children)), Skin::build_list($children, 'comma'));
-
-                            // as a compact list
-                            if(count($more)) {
-                                    $details .= '<ul class="compact">';
-                                    foreach($more as $list_item) {
-                                            $details .= '<li>'.$list_item.'</li>'."\n";
-                                    }
-                                    $details .= '</ul>'."\n";
-                            }
-
-                            // all details
-                            if($details)
-                                    $details = BR.'<span '.tag::_class('details').'>'.$details."</span>\n";
-
-                            // count posts here, and in children sections
-                            $anchors = Sections::get_branch_at_anchor('section:'.$item['id']);
-                            if(!$count = Articles::count_for_anchor($anchors))
-                                    $count = 0;
-
-                            // get last post
-                            $last_post = '--';
-                            $article = Articles::get_newest_for_anchor($anchors, TRUE);
-                            if($article['id']) {
-
-                                    // flag articles updated recently
-                                    if(($article['expiry_date'] > NULL_DATE) && ($article['expiry_date'] <= $context['now']))
-                                            $flag = EXPIRED_FLAG.' ';
-                                    elseif($article['create_date'] >= $context['fresh'])
-                                            $flag = NEW_FLAG.' ';
-                                    elseif($article['edit_date'] >= $context['fresh'])
-                                            $flag = UPDATED_FLAG.' ';
-                                    else
-                                            $flag = '';
-
-                                    // title
-                                    $last_post = Skin::build_link(Articles::get_permalink($article), Codes::beautify_title($article['title']), 'article');
-
-                                    // last editor
-                                    if($article['edit_date']) {
-
-                                            // find a name, if any
-                                            if($article['edit_name']) {
-
-                                                    // label the action
-                                                    if(isset($article['edit_action']))
-                                                            $action = Anchors::get_action_label($article['edit_action']);
-                                                    else
-                                                            $action = i18n::s('edited');
-
-                                                    // name of last editor
-                                                    $user = sprintf(i18n::s('%s by %s'), $action, Users::get_link($article['edit_name'], $article['edit_address'], $article['edit_id']));
-                                            }
-
-                                            $last_post .= $flag.BR.'<span class="tiny">'.$user.' '.Skin::build_date($article['edit_date']).'</span>';
-                                    }
-
-                            }
-
-                            // this is another row of the output
-                            $text .= Skin::table_row(array($prefix.$title.$suffix.$details, 'center='.$count, $last_post));
-                            
-                        } else { // article
-                            
-                            // shortcuts to comments pages
-                            if(isset($item['comments_count']) && ($pages = (int)ceil($item['comments_count'] / $layout->items_per_page())) && ($pages > 1)) {
-                                    $suffix .= '<p '.tag::_class('details').'>Pages ';
-                                    for($index = 1; $index <= $pages; $index++)
-                                            $suffix .= Skin::build_link('comments/list.php?id=article:'.$item['id'].'&amp;page='.$index, $index, 'basic', i18n::s('One page of comments')).' ';
-                                    $suffix .= Skin::build_link('comments/list.php?id=article:'.$item['id'].'&amp;page='.$pages, MORE_IMG, 'basic', i18n::s('Most recent comments')).'</p>';
-                            }
-
-                            // links to sections and categories
-                            $anchors = array();
-
-                            // the main anchor link
-                            if(is_object($entity->anchor) && (!isset($this->focus) || ($item['anchor'] != $this->focus)))
-                                    $anchors[] = Skin::build_link($entity->anchor->get_url(), ucfirst($entity->anchor->get_title()), 'basic', i18n::s('In this section'));
-
-
-                            // list categories by title, if any
-                            if($members = Members::list_categories_by_title_for_member('article:'.$item['id'], 0, 7, 'raw')) {
-                                    foreach($members as $category_id => $attributes) {
-
-                                            // add background color to distinguish this category against others
-                                            if(isset($attributes['background_color']) && $attributes['background_color'])
-                                                    $attributes['title'] = '<span style="background-color: '.$attributes['background_color'].'; padding: 0 3px 0 3px;">'.$attributes['title'].'</span>';
-
-                                            if(!isset($this->focus) || ($this->focus != 'category:'.$category_id))
-                                                    $anchors[] = Skin::build_link(Categories::get_permalink($attributes), $attributes['title'], 'basic', i18n::s('Related topics'));
-                                    }
-                            }
-
-                            // list section and categories in the suffix
-                            if(@count($anchors))
-                                    $suffix .= '<p class="tags">'.implode(' ', $anchors).'</p>';
-
-                            // the creator of this article
-                            $starter = '';
-                            if($item['create_name']) {
-                                    $starter = '<span '.tag::_class('details').'>'.Users::get_link($item['create_name'], $item['create_address'], $item['create_id']).'</span>';
-                            }
-
-                            // the last editor
-                            $details = '';
-                            if($item['edit_date']) {
-
-                                    // find a name, if any
-                                    $user = '';
-                                    if($item['edit_name']) {
-
-                                            // label the action
-                                            if(isset($item['edit_action']))
-                                                    $user .= Anchors::get_action_label($item['edit_action']).' ';
-
-                                            // name of last editor
-                                            $user .= sprintf(i18n::s('by %s'), Users::get_link($item['edit_name'], $item['edit_address'], $item['edit_id']));
-                                    }
-
-                                    $details .= $user.' '.Skin::build_date($item['edit_date']);
-                            }
-
-                            // signal locked articles
-                            if(isset($item['locked']) && ($item['locked'] == 'Y') && Articles::is_owned($item, $entity->anchor))
-                                    $details .= ', '.LOCKED_FLAG;
-
-                            // poster details
-                            if($details)
-                                    $details = '<p '.tag::_class('details').'>'.$details."</p>\n";
-
-                            if(!isset($item['comments_count']))
-                                    $item['comments_count'] = 0;
-
-                            // this is another row of the output
-                            $cells = array($title.$suffix, 'center='.$starter, 'center='.$item['comments_count'], 'center='.Skin::build_number($item['hits']), $details);
-                            if(THREAD_IMG)
-                                    $cells = array_merge(array($icon), $cells);
-
-                            $rows[] = $cells;
-                            
-                        }
-
+		// only one table of articles
+		} else {
+			$rows = array();
+			while($item = SQL::fetch($result))
+				$rows[] = $this->build_topic($item);
+			$text .= $this->build_table($rows);
 		}
 
 		// end of processing
 		SQL::free($result);
-                
-                if($this->listed_type == 'section') {
-                    $text .= Skin::table_suffix();
-                } else {
-                    // headers
-                    $headers = array(i18n::s('Topic'), 'center='.i18n::s('Poster'), 'center='.i18n::s('Replies'), 'center='.i18n::s('Views'), i18n::s('Last post'));
-                    if(THREAD_IMG)
-                            $headers = array_merge(array(''), $headers);
 
-                    // make a sortable table
-                    $text = Skin::table($headers, $rows, 'yabb');
-                }
-                
-                $this->load_scripts_n_styles();
+		$this->load_scripts_n_styles();
 		return $text;
+	}
+
+	/**
+	 * build one table
+	 *
+	 * Roles are explicit because rows are turned to blocks on small screens, and
+	 * some browsers do not expose a table to assistive technologies in this case.
+	 * On small screens, headers are replaced by the attribute data-label of cells.
+	 *
+	 * @param array rows, each of them being a list of array($content, $sort_key)
+	 * @param string title of the table, if any
+	 * @return string some HTML
+	 */
+	protected function build_table($rows, $family='') {
+		static $count = 0;
+
+		// nothing to show
+		if(!count($rows))
+			return '';
+
+		// labels of columns, and related classes
+		if($this->listed_type == 'section') {
+			$name = i18n::s('Board');
+			$headers = array(
+				array(i18n::s('Board'), 'yabb_main'),
+				array(i18n::s('Topics'), 'yabb_number'),
+				array(i18n::s('Last post'), 'yabb_last'));
+			$sortable = '';
+		} else {
+			$name = i18n::s('Topics');
+			$headers = array(
+				array(i18n::s('Topic'), 'yabb_main'),
+				array(i18n::s('Poster'), 'yabb_poster'),
+				array(i18n::s('Replies'), 'yabb_number'),
+				array(i18n::s('Views'), 'yabb_number'),
+				array(i18n::s('Last post'), 'yabb_last'));
+			$sortable = ' yabb_sortable';
+		}
+
+		// the table is named after the family, if any
+		$text = '';
+		if($family) {
+			$id = 'yabb_family_'.(++$count);
+			$text .= '<h2 id="'.$id.'"><span>'.$family.'</span></h2>'."\n";
+			$naming = 'aria-labelledby="'.$id.'"';
+		} else
+			$naming = 'aria-label="'.encode_field($name).'"';
+
+		// headers
+		$text .= '<table class="yabb yabb_board'.$sortable.'" role="table" '.$naming.'>'."\n"
+			.'<thead role="rowgroup"><tr role="row">';
+		foreach($headers as $header)
+			$text .= '<th scope="col" role="columnheader" class="'.$header[1].'">'.$header[0].'</th>';
+		$text .= '</tr></thead>'."\n".'<tbody role="rowgroup">'."\n";
+
+		// one row per item
+		foreach($rows as $index => $cells) {
+			$text .= '<tr role="row" class="'.(($index % 2) ? 'even' : 'odd').'">';
+			foreach($cells as $column => $cell)
+				$text .= '<td role="cell" class="'.$headers[$column][1].'"'
+					.' data-label="'.encode_field($headers[$column][0]).'"'
+					.' data-sort="'.encode_field($cell[1]).'">'.$cell[0].'</td>';
+			$text .= '</tr>'."\n";
+		}
+
+		return $text.'</tbody></table>'."\n";
+	}
+
+	/**
+	 * describe one section
+	 *
+	 * @param array attributes of the section
+	 * @return array cells of the row
+	 */
+	protected function build_board($item) {
+
+		$entity = new $this->listed_type($item);
+		$text = $this->build_title($entity, $item);
+
+		// more details
+		$more = array();
+
+		// board moderators -- this is some HTML, hence the count of links
+		if($moderators = Sections::list_editors_by_name($item, 0, 7, 'comma5'))
+			$more[] = sprintf(i18n::ns('Moderator: %s', 'Moderators: %s', substr_count($moderators, '<a ')), $moderators);
+
+		// children boards -- this is some HTML as well
+		if($children = Sections::list_by_title_for_anchor('section:'.$item['id'], 0, COMPACT_LIST_SIZE, 'comma'))
+			$more[] = sprintf(i18n::ns('Child board: %s', 'Child boards: %s', substr_count($children, '<a ')), $children);
+
+		if(count($more))
+			$text .= '<ul'.tag::_class('/compact details').'><li>'.implode('</li><li>', $more).'</li></ul>';
+
+		// count posts here, and in children sections
+		$anchors = Sections::get_branch_at_anchor('section:'.$item['id']);
+		$count = (int)Articles::count_for_anchor($anchors);
+
+		// get last post
+		$last_post = '--';
+		$stamp = '';
+		$article = Articles::get_newest_for_anchor($anchors, TRUE);
+		if(!empty($article['id'])) {
+			$last_post = Skin::build_link(Articles::get_permalink($article), Codes::beautify_title($article['title']), 'basic')
+				.$this->build_flag($article)
+				.$this->build_edition($article);
+			$stamp = $article['edit_date'];
+		}
+
+		return array(
+			array($text, $entity->get_title()),
+			array(Skin::build_number($count), $count),
+			array($last_post, $stamp));
+	}
+
+	/**
+	 * describe one article
+	 *
+	 * @param array attributes of the article
+	 * @return array cells of the row
+	 */
+	protected function build_topic($item) {
+		global $context;
+
+		$entity = new $this->listed_type($item);
+		$text = $this->build_title($entity, $item);
+
+		// the number of comments is not provided by all queries
+		if(isset($item['comments_count']))
+			$count = (int)$item['comments_count'];
+		else
+			$count = (int)Comments::count_for_anchor('article:'.$item['id']);
+
+		// shortcuts to pages of comments
+		include_once $context['path_to_root'].'comments/layout_comments_as_updates.php';
+		$layout = new Layout_comments_as_updates();
+		$pages = (int)ceil($count / $layout->items_per_page());
+		if($pages > 1) {
+			$links = array();
+			for($index = 1; $index <= $pages; $index++)
+				$links[] = '<li><a href="'.$context['url_to_root'].'comments/list.php?id=article:'.$item['id'].'&amp;page='.$index.'"'
+					.' aria-label="'.encode_field(sprintf(i18n::s('Comments, page %d'), $index)).'">'.$index.'</a></li>';
+			$text .= '<ul class="yabb_pages">'.implode('', $links).'</ul>';
+		}
+
+		// links to sections and categories
+		$anchors = array();
+
+		// the main anchor link
+		if(is_object($entity->anchor) && (!isset($this->focus) || ($item['anchor'] != $this->focus)))
+			$anchors[] = Skin::build_link($entity->anchor->get_url(), ucfirst($entity->anchor->get_title()), 'basic');
+
+		// list categories by title, if any
+		if($members = Members::list_categories_by_title_for_member('article:'.$item['id'], 0, 7, 'raw')) {
+			foreach($members as $category_id => $attributes) {
+
+				if(isset($this->focus) && ($this->focus == 'category:'.$category_id))
+					continue;
+
+				// the color is beside the label, and not behind it, to preserve contrast
+				$label = $attributes['title'];
+				if(isset($attributes['background_color']) && $attributes['background_color'])
+					$label = '<span class="yabb_color" style="border-color: '.encode_field($attributes['background_color']).'">'.$label.'</span>';
+
+				$anchors[] = Skin::build_link(Categories::get_permalink($attributes), $label, 'basic');
+			}
+		}
+
+		// list section and categories
+		if(count($anchors))
+			$text .= '<p class="tags">'.implode(' ', $anchors).'</p>';
+
+		// the creator of this article
+		$starter = '';
+		if($item['create_name'])
+			$starter = Users::get_link($item['create_name'], $item['create_address'], $item['create_id']);
+
+		// the last editor
+		$last_post = $this->build_edition($item);
+
+		// signal locked articles
+		if(isset($item['locked']) && ($item['locked'] == 'Y') && Articles::is_owned($item, $entity->anchor))
+			$last_post .= ' '.LOCKED_FLAG;
+
+		return array(
+			array($text, $entity->get_title()),
+			array($starter, $item['create_name']),
+			array(Skin::build_number($count), $count),
+			array(Skin::build_number($item['hits']), (int)$item['hits']),
+			array($last_post, $item['edit_date']));
+	}
+
+	/**
+	 * build the thumbnail, the title and the introduction of an item
+	 *
+	 * @param object the item
+	 * @param array attributes of the item
+	 * @return string some HTML
+	 */
+	protected function build_title($entity, $item) {
+
+		$text = '';
+		$url = $entity->get_permalink($item);
+
+		// the thumbnail is clickable, but the title that follows is the only link exposed to assistive technologies
+		if(($this->listed_type == 'section') && $item['thumbnail_url'])
+			$text .= '<a href="'.$url.'" class="yabb_thumbnail" tabindex="-1" aria-hidden="true">'
+				.'<img src="'.$item['thumbnail_url'].'" alt="" loading="lazy" /></a>';
+
+		// signal articles to be published
+		if(isset($item['publish_date']) && (($item['publish_date'] <= NULL_DATE) || ($item['publish_date'] > gmdate('Y-m-d H:i:s'))))
+			$text .= DRAFT_FLAG;
+
+		// signal restricted and private items
+		if($item['active'] == 'N')
+			$text .= PRIVATE_FLAG;
+		elseif($item['active'] == 'R')
+			$text .= RESTRICTED_FLAG;
+
+		// use the title as a link to the page -- members also get the reference of the item
+		$title = Codes::beautify_title($entity->get_title());
+		$hover = NULL;
+		if(Surfer::is_member())
+			$hover = strip_tags($title).' ['.$entity.']';
+		$text .= '<strong class="yabb_title">'.Skin::build_link($url, $title, 'basic', $hover).'</strong>'.$this->build_flag($item);
+
+		// rating
+		if(isset($item['rating_count']) && $item['rating_count'] && !$entity->has_option('without_rating'))
+			$text .= ' '.Skin::build_link(Articles::get_url($item['id'], 'like'), Skin::build_rating_img((int)round($item['rating_sum'] / $item['rating_count'])), 'basic nofollow');
+
+		// introduction
+		if($introduction = Codes::beautify_introduction($entity->get_introduction()))
+			$text .= '<div class="yabb_introduction">'.$introduction.'</div>';
+
+		// insert overlay data, if any
+		if(is_object($entity->overlay))
+			$text .= $entity->overlay->get_text('list', $item);
+
+		return $text;
+	}
+
+	/**
+	 * signal items that have expired, or that have changed recently
+	 *
+	 * @param array attributes of the item
+	 * @return string some HTML
+	 */
+	protected function build_flag($item) {
+		global $context;
+
+		if(($item['expiry_date'] > NULL_DATE) && ($item['expiry_date'] <= $context['now']))
+			return ' '.EXPIRED_FLAG;
+		if($item['create_date'] >= $context['fresh'])
+			return ' '.NEW_FLAG;
+		if($item['edit_date'] >= $context['fresh'])
+			return ' '.UPDATED_FLAG;
+		return '';
+	}
+
+	/**
+	 * describe the last edition of an article
+	 *
+	 * @param array attributes of the article
+	 * @return string some HTML
+	 */
+	protected function build_edition($item) {
+
+		if(!$item['edit_date'] || ($item['edit_date'] <= NULL_DATE))
+			return '';
+
+		// label the action
+		if(isset($item['edit_action']) && $item['edit_action'])
+			$text = Anchors::get_action_label($item['edit_action']);
+		else
+			$text = i18n::s('edited');
+
+		// name of last editor, if any
+		if($item['edit_name'])
+			$text = sprintf(i18n::s('%s by %s'), $text, Users::get_link($item['edit_name'], $item['edit_address'], $item['edit_id']));
+
+		// dates are GMT in the database
+		return '<div'.tag::_class('details /yabb_edition').'>'.$text
+			.' <time datetime="'.str_replace(' ', 'T', $item['edit_date']).'Z">'.Skin::build_date($item['edit_date']).'</time></div>';
 	}
 }
