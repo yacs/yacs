@@ -154,11 +154,11 @@ Class Layout_as_yabb extends Layout_interface {
 
                             // board moderators
                             if($moderators = Sections::list_editors_by_name($item, 0, 7, 'comma5'))
-                                    $more[] = sprintf(i18n::ns('Moderator: %s', 'Moderators: %s', count($moderators)), $moderators);
+                                    $more[] = sprintf(i18n::ns('Moderator: %s', 'Moderators: %s', substr_count($moderators, '<a ')), $moderators);
 
                             // children boards
                             if($children = Sections::list_by_title_for_anchor('section:'.$item['id'], 0, COMPACT_LIST_SIZE, 'comma'))
-                                    $more[] = sprintf(i18n::ns('Child board: %s', 'Child boards: %s', count($children)), Skin::build_list($children, 'comma'));
+                                    $more[] = sprintf(i18n::ns('Child board: %s', 'Child boards: %s', substr_count($children, '<a ')), $children);
 
                             // as a compact list
                             if(count($more)) {
@@ -181,7 +181,7 @@ Class Layout_as_yabb extends Layout_interface {
                             // get last post
                             $last_post = '--';
                             $article = Articles::get_newest_for_anchor($anchors, TRUE);
-                            if($article['id']) {
+                            if(!empty($article['id'])) {
 
                                     // flag articles updated recently
                                     if(($article['expiry_date'] > NULL_DATE) && ($article['expiry_date'] <= $context['now']))

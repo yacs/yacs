@@ -304,7 +304,7 @@ Class Layout_as_jive extends Layout_interface {
 
                     // board moderators
                     if ($moderators = Sections::list_editors_by_name($item, 0, 7, 'comma5'))
-                        $more[] = sprintf(i18n::ns('Moderator: %s', 'Moderators: %s', count($moderators)), $moderators);
+                        $more[] = sprintf(i18n::ns('Moderator: %s', 'Moderators: %s', substr_count($moderators, '<a ')), $moderators);
 
                     // children boards
                     if ($children = Sections::list_by_title_for_anchor('section:' . $item['id'], 0, COMPACT_LIST_SIZE, 'compact'))
