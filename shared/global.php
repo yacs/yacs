@@ -450,13 +450,30 @@ if(isset($_SERVER['REMOTE_ADDR']) && !headers_sent() && (session_id() == '')) {
 }
 
 
-// redirect to given host name, if required to do so --web requests only, as cron.php in CLI has no host to redirect
-if(isset($_SERVER['REMOTE_ADDR']) && isset($context['with_given_host']) && ($context['with_given_host'] == 'Y') && isset($context['main_host']) && ($context['main_host'] != $context['host_name']))
-	Safe::redirect(str_replace($context['host_name'], $context['main_host'], $context['self_url']));
+// ensure the given host name and the secured protocol, if required to do so, in one single redirection
+// --web requests only, else cron.php in CLI would exit here before any tick
+if(isset($_SERVER['REMOTE_ADDR'])) {
 
-// ensure protocol is secured --web requests only, else cron.php in CLI would exit here before any tick
-if(isset($_SERVER['REMOTE_ADDR']) && isset($context['with_https']) && ($context['with_https'] == 'Y') && !isset($_SERVER['HTTPS']) && ($_SERVER['SERVER_PORT'] != 443))
-	Safe::redirect(str_replace('http:', 'https:', $context['self_url']));
+	$change_host = isset($context['with_given_host']) && ($context['with_given_host'] == 'Y') && isset($context['main_host']) && ($context['main_host'] != $context['host_name']);
+	$force_https = isset($context['with_https']) && ($context['with_https'] == 'Y');
+
+	if($change_host || ($force_https && !$is_https && !isset($_SERVER['HTTPS']))) {
+
+		// a non-standard port is meaningless after a change of protocol
+		$target = ($force_https ? 'https' : $scheme).'://'
+			.($change_host ? $context['main_host'] : $context['host_name'])
+			.(($port && (!$force_https || ($scheme == 'https'))) ? ':'.$port : '')
+			.($path ? $path : '/')
+			.(strlen((string)$query) ? '?'.$query : '');
+
+		// permanent for search engines, but do not let browsers remember it for ever, as settings may change
+		if(isset($_SERVER['REQUEST_METHOD']) && in_array($_SERVER['REQUEST_METHOD'], array('GET', 'HEAD'))) {
+			Safe::header('Cache-Control: private, max-age=3600');
+			Safe::redirect($target, 301);
+		}
+		Safe::redirect($target);
+	}
+}
 
 // web reference to yacs root-level scripts
 if(!isset($context['url_to_root'])) {
